@@ -1,0 +1,4 @@
+提取剧情内容:
+/(Play\d+).*StoryWordCfg\[(\d+)\].content.*end,/gms
+匹配剧情每段角色昵称：
+/(Play\d+).*StoryNameCfg\[(\d+)\].name.*.*end,/gms

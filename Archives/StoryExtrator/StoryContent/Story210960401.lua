@@ -1,0 +1,27168 @@
+--- BLOCK #0 1-173, warpins: 1 ---
+return {
+	Play1109604001 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604001
+		slot1.duration_ = 7
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604002(slot0.Play1109604002)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0.bgs_.ST12 == nil then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 7-38, warpins: 1 ---
+			slot2 = Object.Instantiate(slot0.paintGo_)
+			slot2.GetComponent(slot2, "SpriteRenderer").sprite = getSpriteWithoutAtlas("Textures/Story/Background/" .. slot1)
+			slot2.name = slot1
+			slot2.transform.parent = slot0.stage_.transform
+			slot2.transform.localPosition = Vector3.New(0, 100, 0)
+			slot0.bgs_[slot1] = slot2
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 39-43, warpins: 2 ---
+			--- END OF BLOCK #2 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #14
+			end
+
+
+			--- BLOCK #3 44-48, warpins: 1 ---
+			--- END OF BLOCK #3 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #14
+			end
+
+
+			--- BLOCK #4 49-84, warpins: 1 ---
+			slot0.bgs_.ST12.transform.localPosition = Vector3.New(0, 0, 10) + Vector3.New(manager.ui.mainCamera.transform.localPosition.x, manager.ui.mainCamera.transform.localPosition.y, 0)
+			slot0.bgs_.ST12.transform.localEulerAngles = Vector3(0, 0, 0)
+
+			--- END OF BLOCK #4 ---
+
+			slot6 = if slot0.bgs_.ST12:GetComponent("SpriteRenderer")
+			 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #5 85-87, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			slot7 = if slot6.sprite then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #6 88-118, warpins: 1 ---
+			--- END OF BLOCK #6 ---
+
+			if (slot5.transform.localPosition - slot3.z*2*Mathf.Tan(manager.ui.mainCameraCom_.fieldOfView*0.5*Mathf.Deg2Rad)
+			)/slot6.sprite.bounds.size.y < (slot5.transform.localPosition - slot3.z*2*Mathf.Tan(manager.ui.mainCameraCom_.fieldOfView*0.5*Mathf.Deg2Rad)
+
+			*manager.ui.mainCameraCom_.aspect)/slot6.sprite.bounds.size.x then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 119-120, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			slot16 = if not slot14 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 121-121, warpins: 2 ---
+			slot16 = slot15
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 122-129, warpins: 2 ---
+			slot5.transform.localScale = Vector3.New(slot16, slot16, 0)
+
+			--- END OF BLOCK #9 ---
+
+			FLOW; TARGET BLOCK #10
+
+
+			--- BLOCK #10 130-134, warpins: 3 ---
+			--- END OF BLOCK #10 ---
+
+			for slot10, slot11 in pairs(slot0.bgs_)
+
+
+			LOOP BLOCK #11
+			GO OUT TO BLOCK #14
+
+
+			--- BLOCK #11 135-136, warpins: 1 ---
+			--- END OF BLOCK #11 ---
+
+			if slot10 ~= "ST12" then
+			JUMP TO BLOCK #12
+			else
+			JUMP TO BLOCK #13
+			end
+
+
+			--- BLOCK #12 137-144, warpins: 1 ---
+			slot11.transform.localPosition = Vector3.New(0, 100, 0)
+			--- END OF BLOCK #12 ---
+
+			FLOW; TARGET BLOCK #13
+
+
+			--- BLOCK #13 145-146, warpins: 3 ---
+			--- END OF BLOCK #13 ---
+
+			UNCONDITIONAL JUMP; TARGET BLOCK #10
+
+
+			--- BLOCK #14 147-151, warpins: 3 ---
+			--- END OF BLOCK #14 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #15
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #15 152-156, warpins: 1 ---
+			--- END OF BLOCK #15 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 157-169, warpins: 1 ---
+			slot0.mask_.enabled = true
+			slot0.mask_.raycastTarget = true
+
+			slot0:SetGaussion(false)
+
+			--- END OF BLOCK #16 ---
+
+			FLOW; TARGET BLOCK #17
+
+
+			--- BLOCK #17 170-174, warpins: 3 ---
+			slot4 = 2
+			--- END OF BLOCK #17 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #18
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #18 175-179, warpins: 1 ---
+			--- END OF BLOCK #18 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 180-199, warpins: 1 ---
+			Color.New(0, 0, 0).a = Mathf.Lerp(1, 0, (slot0.time_ - slot3)/slot4)
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #19 ---
+
+			FLOW; TARGET BLOCK #20
+
+
+			--- BLOCK #20 200-204, warpins: 3 ---
+			--- END OF BLOCK #20 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #21
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #21 205-210, warpins: 1 ---
+			--- END OF BLOCK #21 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 211-225, warpins: 1 ---
+			slot0.mask_.enabled = false
+			Color.New(0, 0, 0).a = 0
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #22 ---
+
+			FLOW; TARGET BLOCK #23
+
+
+			--- BLOCK #23 226-231, warpins: 3 ---
+			slot6 = 0.6
+
+			--- END OF BLOCK #23 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #24
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #24 232-236, warpins: 1 ---
+			--- END OF BLOCK #24 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #25 237-247, warpins: 1 ---
+			slot0:AudioAction("play", "music", "ui_battle", "ui_battle_stopbgm", "")
+
+			--- END OF BLOCK #25 ---
+
+			FLOW; TARGET BLOCK #26
+
+
+			--- BLOCK #26 248-253, warpins: 3 ---
+			slot8 = 0.599999999998667
+
+			--- END OF BLOCK #26 ---
+
+			if 1.83333333333333 < slot0.time_ then
+			JUMP TO BLOCK #27
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #27 254-258, warpins: 1 ---
+			--- END OF BLOCK #27 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #28 259-269, warpins: 1 ---
+			slot0:AudioAction("play", "music", "bgm_side_daily02", "bgm_side_daily02", "bgm_side_daily02.awb")
+			--- END OF BLOCK #28 ---
+
+			FLOW; TARGET BLOCK #29
+
+
+			--- BLOCK #29 270-274, warpins: 3 ---
+			--- END OF BLOCK #29 ---
+
+			if slot0.frameCnt_ <= 1 then
+			JUMP TO BLOCK #30
+			else
+			JUMP TO BLOCK #31
+			end
+
+
+			--- BLOCK #30 275-280, warpins: 1 ---
+			slot0.dialog_:SetActive(false)
+
+			--- END OF BLOCK #30 ---
+
+			FLOW; TARGET BLOCK #31
+
+
+			--- BLOCK #31 281-286, warpins: 2 ---
+			slot10 = 0.6
+
+			--- END OF BLOCK #31 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #32
+			else
+			JUMP TO BLOCK #34
+			end
+
+
+			--- BLOCK #32 287-291, warpins: 1 ---
+			--- END OF BLOCK #32 ---
+
+			if slot0.time_ <= slot9 + slot0 then
+			JUMP TO BLOCK #33
+			else
+			JUMP TO BLOCK #34
+			end
+
+
+			--- BLOCK #33 292-409, warpins: 1 ---
+			slot0.dialog_:SetActive(true)
+
+			slot0.dialog_.transform.localScale = Vector3(0.8, 0.95, 1)
+
+			LeanTween.scale(slot0.dialog_, Vector3.one, 0.2)
+
+			slot11 = LeanTween.value(slot0.dialog_, 0, 1, 0.3)
+
+			slot11.setOnUpdate(slot11, LuaHelper.FloatAction(function (slot0)
+				--- BLOCK #0 1-4, warpins: 1 ---
+				slot0.dialogCg_.alpha = slot0
+
+				return 
+				--- END OF BLOCK #0 ---
+
+
+
+			end))
+			slot11.setOnComplete(slot11, System.Action(function ()
+				--- BLOCK #0 1-15, warpins: 1 ---
+				LeanTween.cancel(slot0.dialog_)
+				slot0.dialog_:setOnUpdate(nil):setOnComplete(nil)
+
+				return 
+				--- END OF BLOCK #0 ---
+
+
+
+			end))
+
+			slot0.duration_ = slot0.duration_ + 0.3
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604001].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #33 ---
+
+			FLOW; TARGET BLOCK #34
+
+
+			--- BLOCK #34 410-432, warpins: 3 ---
+			slot9 = slot9 + 0.3
+			slot14 = string.split(slot12, ".")
+
+			--- END OF BLOCK #34 ---
+
+			if 4 > #string.split(slot12, "\n")
+
+			 then
+			JUMP TO BLOCK #35
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #35 433-436, warpins: 1 ---
+			--- END OF BLOCK #35 ---
+
+			if 4 <= #slot14 then
+			JUMP TO BLOCK #36
+			else
+			JUMP TO BLOCK #37
+			end
+
+
+			--- BLOCK #36 437-437, warpins: 2 ---
+			slot10 = slot10*3
+			--- END OF BLOCK #36 ---
+
+			FLOW; TARGET BLOCK #37
+
+
+			--- BLOCK #37 438-441, warpins: 2 ---
+			--- END OF BLOCK #37 ---
+
+			if slot9 <= slot0.time_ then
+			JUMP TO BLOCK #38
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #38 442-446, warpins: 1 ---
+			--- END OF BLOCK #38 ---
+
+			if slot0.time_ < slot9 + slot10 then
+			JUMP TO BLOCK #39
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #39 447-458, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot9)/slot10
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #39 ---
+
+			FLOW; TARGET BLOCK #40
+
+
+			--- BLOCK #40 459-463, warpins: 3 ---
+			--- END OF BLOCK #40 ---
+
+			if slot9 + slot10 <= slot0.time_ then
+			JUMP TO BLOCK #41
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #41 464-469, warpins: 1 ---
+			--- END OF BLOCK #41 ---
+
+			if slot0.time_ < slot9 + slot10 + slot0 then
+			JUMP TO BLOCK #42
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #42 470-483, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #42 ---
+
+			FLOW; TARGET BLOCK #43
+
+
+			--- BLOCK #43 484-484, warpins: 3 ---
+			return 
+			--- END OF BLOCK #43 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604002 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604002
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604003(slot0.Play1109604003)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.675
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-82, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604002].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 83-104, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 105-108, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 109-109, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 110-113, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 114-118, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 119-130, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 131-135, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 136-141, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 142-155, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 156-156, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604003 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604003
+		slot1.duration_ = 9
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604004(slot0.Play1109604004)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0.bgs_.ST02 == nil then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 7-38, warpins: 1 ---
+			slot2 = Object.Instantiate(slot0.paintGo_)
+			slot2.GetComponent(slot2, "SpriteRenderer").sprite = getSpriteWithoutAtlas("Textures/Story/Background/" .. slot1)
+			slot2.name = slot1
+			slot2.transform.parent = slot0.stage_.transform
+			slot2.transform.localPosition = Vector3.New(0, 100, 0)
+			slot0.bgs_[slot1] = slot2
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 39-43, warpins: 2 ---
+			--- END OF BLOCK #2 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #14
+			end
+
+
+			--- BLOCK #3 44-48, warpins: 1 ---
+			--- END OF BLOCK #3 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #14
+			end
+
+
+			--- BLOCK #4 49-84, warpins: 1 ---
+			slot0.bgs_.ST02.transform.localPosition = Vector3.New(0, 0, 10) + Vector3.New(manager.ui.mainCamera.transform.localPosition.x, manager.ui.mainCamera.transform.localPosition.y, 0)
+			slot0.bgs_.ST02.transform.localEulerAngles = Vector3(0, 0, 0)
+
+			--- END OF BLOCK #4 ---
+
+			slot6 = if slot0.bgs_.ST02:GetComponent("SpriteRenderer")
+			 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #5 85-87, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			slot7 = if slot6.sprite then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #6 88-118, warpins: 1 ---
+			--- END OF BLOCK #6 ---
+
+			if (slot5.transform.localPosition - slot3.z*2*Mathf.Tan(manager.ui.mainCameraCom_.fieldOfView*0.5*Mathf.Deg2Rad)
+			)/slot6.sprite.bounds.size.y < (slot5.transform.localPosition - slot3.z*2*Mathf.Tan(manager.ui.mainCameraCom_.fieldOfView*0.5*Mathf.Deg2Rad)
+
+			*manager.ui.mainCameraCom_.aspect)/slot6.sprite.bounds.size.x then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 119-120, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			slot16 = if not slot14 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 121-121, warpins: 2 ---
+			slot16 = slot15
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 122-129, warpins: 2 ---
+			slot5.transform.localScale = Vector3.New(slot16, slot16, 0)
+
+			--- END OF BLOCK #9 ---
+
+			FLOW; TARGET BLOCK #10
+
+
+			--- BLOCK #10 130-134, warpins: 3 ---
+			--- END OF BLOCK #10 ---
+
+			for slot10, slot11 in pairs(slot0.bgs_)
+
+
+			LOOP BLOCK #11
+			GO OUT TO BLOCK #14
+
+
+			--- BLOCK #11 135-136, warpins: 1 ---
+			--- END OF BLOCK #11 ---
+
+			if slot10 ~= "ST02" then
+			JUMP TO BLOCK #12
+			else
+			JUMP TO BLOCK #13
+			end
+
+
+			--- BLOCK #12 137-144, warpins: 1 ---
+			slot11.transform.localPosition = Vector3.New(0, 100, 0)
+			--- END OF BLOCK #12 ---
+
+			FLOW; TARGET BLOCK #13
+
+
+			--- BLOCK #13 145-146, warpins: 3 ---
+			--- END OF BLOCK #13 ---
+
+			UNCONDITIONAL JUMP; TARGET BLOCK #10
+
+
+			--- BLOCK #14 147-151, warpins: 3 ---
+			--- END OF BLOCK #14 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #15
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #15 152-156, warpins: 1 ---
+			--- END OF BLOCK #15 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 157-169, warpins: 1 ---
+			slot0.mask_.enabled = true
+			slot0.mask_.raycastTarget = true
+
+			slot0:SetGaussion(false)
+
+			--- END OF BLOCK #16 ---
+
+			FLOW; TARGET BLOCK #17
+
+
+			--- BLOCK #17 170-174, warpins: 3 ---
+			slot4 = 2
+			--- END OF BLOCK #17 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #18
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #18 175-179, warpins: 1 ---
+			--- END OF BLOCK #18 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 180-199, warpins: 1 ---
+			Color.New(0, 0, 0).a = Mathf.Lerp(0, 1, (slot0.time_ - slot3)/slot4)
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #19 ---
+
+			FLOW; TARGET BLOCK #20
+
+
+			--- BLOCK #20 200-204, warpins: 3 ---
+			--- END OF BLOCK #20 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #21
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #21 205-210, warpins: 1 ---
+			--- END OF BLOCK #21 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 211-221, warpins: 1 ---
+			Color.New(0, 0, 0).a = 1
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #22 ---
+
+			FLOW; TARGET BLOCK #23
+
+
+			--- BLOCK #23 222-226, warpins: 3 ---
+			--- END OF BLOCK #23 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #24
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #24 227-231, warpins: 1 ---
+			--- END OF BLOCK #24 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #25 232-244, warpins: 1 ---
+			slot0.mask_.enabled = true
+			slot0.mask_.raycastTarget = true
+
+			slot0:SetGaussion(false)
+
+			--- END OF BLOCK #25 ---
+
+			FLOW; TARGET BLOCK #26
+
+
+			--- BLOCK #26 245-249, warpins: 3 ---
+			slot6 = 2
+			--- END OF BLOCK #26 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #27
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #27 250-254, warpins: 1 ---
+			--- END OF BLOCK #27 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #28 255-274, warpins: 1 ---
+			Color.New(0, 0, 0).a = Mathf.Lerp(1, 0, (slot0.time_ - slot5)/slot6)
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #28 ---
+
+			FLOW; TARGET BLOCK #29
+
+
+			--- BLOCK #29 275-279, warpins: 3 ---
+			--- END OF BLOCK #29 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #30
+			else
+			JUMP TO BLOCK #32
+			end
+
+
+			--- BLOCK #30 280-285, warpins: 1 ---
+			--- END OF BLOCK #30 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #32
+			end
+
+
+			--- BLOCK #31 286-300, warpins: 1 ---
+			slot0.mask_.enabled = false
+			Color.New(0, 0, 0).a = 0
+			slot0.mask_.color = Color.New(0, 0, 0)
+
+			--- END OF BLOCK #31 ---
+
+			FLOW; TARGET BLOCK #32
+
+
+			--- BLOCK #32 301-305, warpins: 3 ---
+			--- END OF BLOCK #32 ---
+
+			if slot0.frameCnt_ <= 1 then
+			JUMP TO BLOCK #33
+			else
+			JUMP TO BLOCK #34
+			end
+
+
+			--- BLOCK #33 306-311, warpins: 1 ---
+			slot0.dialog_:SetActive(false)
+
+			--- END OF BLOCK #33 ---
+
+			FLOW; TARGET BLOCK #34
+
+
+			--- BLOCK #34 312-317, warpins: 2 ---
+			slot8 = 0.25
+
+			--- END OF BLOCK #34 ---
+
+			if 4 < slot0.time_ then
+			JUMP TO BLOCK #35
+			else
+			JUMP TO BLOCK #37
+			end
+
+
+			--- BLOCK #35 318-322, warpins: 1 ---
+			--- END OF BLOCK #35 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #36
+			else
+			JUMP TO BLOCK #37
+			end
+
+
+			--- BLOCK #36 323-454, warpins: 1 ---
+			slot0.dialog_:SetActive(true)
+
+			slot0.dialog_.transform.localScale = Vector3(0.8, 0.95, 1)
+
+			LeanTween.scale(slot0.dialog_, Vector3.one, 0.2)
+
+			slot9 = LeanTween.value(slot0.dialog_, 0, 1, 0.3)
+
+			slot9.setOnUpdate(slot9, LuaHelper.FloatAction(function (slot0)
+				--- BLOCK #0 1-4, warpins: 1 ---
+				slot0.dialogCg_.alpha = slot0
+
+				return 
+				--- END OF BLOCK #0 ---
+
+
+
+			end))
+			slot9.setOnComplete(slot9, System.Action(function ()
+				--- BLOCK #0 1-15, warpins: 1 ---
+				LeanTween.cancel(slot0.dialog_)
+				slot0.dialog_:setOnUpdate(nil):setOnComplete(nil)
+
+				return 
+				--- END OF BLOCK #0 ---
+
+
+
+			end))
+
+			slot0.duration_ = slot0.duration_ + 0.3
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604003].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #36 ---
+
+			FLOW; TARGET BLOCK #37
+
+
+			--- BLOCK #37 455-477, warpins: 3 ---
+			slot7 = slot7 + 0.3
+			slot12 = string.split(slot10, ".")
+
+			--- END OF BLOCK #37 ---
+
+			if 4 > #string.split(slot10, "\n")
+
+			 then
+			JUMP TO BLOCK #38
+			else
+			JUMP TO BLOCK #39
+			end
+
+
+			--- BLOCK #38 478-481, warpins: 1 ---
+			--- END OF BLOCK #38 ---
+
+			if 4 <= #slot12 then
+			JUMP TO BLOCK #39
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #39 482-482, warpins: 2 ---
+			slot8 = slot8*3
+			--- END OF BLOCK #39 ---
+
+			FLOW; TARGET BLOCK #40
+
+
+			--- BLOCK #40 483-486, warpins: 2 ---
+			--- END OF BLOCK #40 ---
+
+			if slot7 <= slot0.time_ then
+			JUMP TO BLOCK #41
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #41 487-491, warpins: 1 ---
+			--- END OF BLOCK #41 ---
+
+			if slot0.time_ < slot7 + slot8 then
+			JUMP TO BLOCK #42
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #42 492-503, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot7)/slot8
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #42 ---
+
+			FLOW; TARGET BLOCK #43
+
+
+			--- BLOCK #43 504-508, warpins: 3 ---
+			--- END OF BLOCK #43 ---
+
+			if slot7 + slot8 <= slot0.time_ then
+			JUMP TO BLOCK #44
+			else
+			JUMP TO BLOCK #46
+			end
+
+
+			--- BLOCK #44 509-514, warpins: 1 ---
+			--- END OF BLOCK #44 ---
+
+			if slot0.time_ < slot7 + slot8 + slot0 then
+			JUMP TO BLOCK #45
+			else
+			JUMP TO BLOCK #46
+			end
+
+
+			--- BLOCK #45 515-528, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #45 ---
+
+			FLOW; TARGET BLOCK #46
+
+
+			--- BLOCK #46 529-529, warpins: 3 ---
+			return 
+			--- END OF BLOCK #46 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604004 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604004
+		slot1.duration_ = 6
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604005(slot0.Play1109604005)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0.actors_.1096ui_story == nil then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 7-47, warpins: 1 ---
+			slot2 = Object.Instantiate(Asset.Load("Char/" .. slot1), slot0.stage_.transform)
+			slot2.name = slot1
+			slot2.transform.localPosition = Vector3.New(0, 100, 0)
+			slot0.actors_[slot1] = slot2
+			slot2.GetComponentInChildren(slot2, typeof(CharacterEffect)).enabled = true
+
+			--- END OF BLOCK #1 ---
+
+			slot4 = if GameObjectTools.GetOrAddComponent(slot2, typeof(DynamicBoneHelper))
+			 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 48-51, warpins: 1 ---
+			slot4.EnableDynamicBone(slot4, false)
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 52-94, warpins: 2 ---
+			slot0:ShowWeapon(slot3.transform, false)
+
+			slot0.var_[slot1 .. "Animator"] = slot3.gameObject:GetComponent(typeof(UnityEngine.Animator))
+			slot0.var_[slot1 .. "Animator"].applyRootMotion = true
+			slot0.var_[slot1 .. "LipSync"] = slot3.gameObject:GetComponentInChildren(typeof(RogoDigital.Lipsync.LipSync))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 95-103, warpins: 2 ---
+			slot2 = slot0.actors_.1096ui_story.transform
+			--- END OF BLOCK #4 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #7
+			end
+
+
+			--- BLOCK #5 104-108, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #7
+			end
+
+
+			--- BLOCK #6 109-125, warpins: 1 ---
+			slot0.var_.moveOldPos1096ui_story = slot2.localPosition
+
+			slot0:ShowWeapon(slot0.var_[slot4 .. "Animator"].transform, true)
+
+			--- END OF BLOCK #6 ---
+
+			FLOW; TARGET BLOCK #7
+
+
+			--- BLOCK #7 126-130, warpins: 3 ---
+			slot4 = 0.001
+			--- END OF BLOCK #7 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #8 131-135, warpins: 1 ---
+			--- END OF BLOCK #8 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #9 136-174, warpins: 1 ---
+			slot2.localPosition = Vector3.Lerp(slot0.var_.moveOldPos1096ui_story, slot6, slot5)
+			slot2.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot2.position.x, manager.ui.mainCamera.transform.position - slot2.position.y, manager.ui.mainCamera.transform.position - slot2.position.z)
+			slot2.localEulerAngles.z = 0
+			slot2.localEulerAngles.x = 0
+			slot2.localEulerAngles = slot2.localEulerAngles
+			--- END OF BLOCK #9 ---
+
+			FLOW; TARGET BLOCK #10
+
+
+			--- BLOCK #10 175-179, warpins: 3 ---
+			--- END OF BLOCK #10 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #13
+			end
+
+
+			--- BLOCK #11 180-185, warpins: 1 ---
+			--- END OF BLOCK #11 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #12
+			else
+			JUMP TO BLOCK #13
+			end
+
+
+			--- BLOCK #12 186-212, warpins: 1 ---
+			slot2.localPosition = Vector3.New(0, -1.13, -5.6)
+			slot2.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot2.position.x, manager.ui.mainCamera.transform.position - slot2.position.y, manager.ui.mainCamera.transform.position - slot2.position.z)
+			slot2.localEulerAngles.z = 0
+			slot2.localEulerAngles.x = 0
+			slot2.localEulerAngles = slot2.localEulerAngles
+
+			--- END OF BLOCK #12 ---
+
+			FLOW; TARGET BLOCK #13
+
+
+			--- BLOCK #13 213-217, warpins: 3 ---
+			--- END OF BLOCK #13 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #14 218-222, warpins: 1 ---
+			--- END OF BLOCK #14 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #15
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #15 223-228, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action6_1")
+			--- END OF BLOCK #15 ---
+
+			FLOW; TARGET BLOCK #16
+
+
+			--- BLOCK #16 229-233, warpins: 3 ---
+			--- END OF BLOCK #16 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #19
+			end
+
+
+			--- BLOCK #17 234-238, warpins: 1 ---
+			--- END OF BLOCK #17 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #18
+			else
+			JUMP TO BLOCK #19
+			end
+
+
+			--- BLOCK #18 239-244, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface0101cva")
+
+			--- END OF BLOCK #18 ---
+
+			FLOW; TARGET BLOCK #19
+
+
+			--- BLOCK #19 245-252, warpins: 3 ---
+			slot7 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #19 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #20 253-257, warpins: 1 ---
+			--- END OF BLOCK #20 ---
+
+			if slot0.time_ <= slot8 + slot0 then
+			JUMP TO BLOCK #21
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #21 258-262, warpins: 1 ---
+			--- END OF BLOCK #21 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 263-271, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot7.GetComponentInChildren(slot7, typeof(CharacterEffect))
+			--- END OF BLOCK #22 ---
+
+			FLOW; TARGET BLOCK #23
+
+
+			--- BLOCK #23 272-276, warpins: 4 ---
+			slot9 = 0.034
+			--- END OF BLOCK #23 ---
+
+			if slot8 <= slot0.time_ then
+			JUMP TO BLOCK #24
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #24 277-281, warpins: 1 ---
+			--- END OF BLOCK #24 ---
+
+			if slot0.time_ < slot8 + slot9 then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 282-290, warpins: 1 ---
+			slot10 = (slot0.time_ - slot8)/slot9
+			--- END OF BLOCK #25 ---
+
+			slot11 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 291-305, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot10)
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 306-310, warpins: 4 ---
+			--- END OF BLOCK #27 ---
+
+			if slot8 + slot9 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #31
+			end
+
+
+			--- BLOCK #28 311-316, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot8 + slot9 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #31
+			end
+
+
+			--- BLOCK #29 317-321, warpins: 1 ---
+			--- END OF BLOCK #29 ---
+
+			slot10 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #30
+			else
+			JUMP TO BLOCK #31
+			end
+
+
+			--- BLOCK #30 322-331, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #30 ---
+
+			FLOW; TARGET BLOCK #31
+
+
+			--- BLOCK #31 332-337, warpins: 4 ---
+			slot11 = 1
+
+			--- END OF BLOCK #31 ---
+
+			if 1 < slot0.time_ then
+			JUMP TO BLOCK #32
+			else
+			JUMP TO BLOCK #34
+			end
+
+
+			--- BLOCK #32 338-342, warpins: 1 ---
+			--- END OF BLOCK #32 ---
+
+			if slot0.time_ <= slot10 + slot0 then
+			JUMP TO BLOCK #33
+			else
+			JUMP TO BLOCK #34
+			end
+
+
+			--- BLOCK #33 343-353, warpins: 1 ---
+			slot0:AudioAction("play", "effect", "se_story_side_1096", "se_story_1096_whoosh", "")
+
+			--- END OF BLOCK #33 ---
+
+			FLOW; TARGET BLOCK #34
+
+
+			--- BLOCK #34 354-358, warpins: 3 ---
+			--- END OF BLOCK #34 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #35
+			else
+			JUMP TO BLOCK #37
+			end
+
+
+			--- BLOCK #35 359-363, warpins: 1 ---
+			--- END OF BLOCK #35 ---
+
+			if slot0.time_ <= slot12 + slot0 then
+			JUMP TO BLOCK #36
+			else
+			JUMP TO BLOCK #37
+			end
+
+
+			--- BLOCK #36 364-376, warpins: 1 ---
+			slot0.mask_.enabled = true
+			slot0.mask_.raycastTarget = true
+
+			slot0:SetGaussion(false)
+
+			--- END OF BLOCK #36 ---
+
+			FLOW; TARGET BLOCK #37
+
+
+			--- BLOCK #37 377-381, warpins: 3 ---
+			slot13 = 1
+			--- END OF BLOCK #37 ---
+
+			if slot12 <= slot0.time_ then
+			JUMP TO BLOCK #38
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #38 382-386, warpins: 1 ---
+			--- END OF BLOCK #38 ---
+
+			if slot0.time_ < slot12 + slot13 then
+			JUMP TO BLOCK #39
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #39 387-406, warpins: 1 ---
+			Color.New(1, 1, 1).a = Mathf.Lerp(1, 0, (slot0.time_ - slot12)/slot13)
+			slot0.mask_.color = Color.New(1, 1, 1)
+			--- END OF BLOCK #39 ---
+
+			FLOW; TARGET BLOCK #40
+
+
+			--- BLOCK #40 407-411, warpins: 3 ---
+			--- END OF BLOCK #40 ---
+
+			if slot12 + slot13 <= slot0.time_ then
+			JUMP TO BLOCK #41
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #41 412-417, warpins: 1 ---
+			--- END OF BLOCK #41 ---
+
+			if slot0.time_ < slot12 + slot13 + slot0 then
+			JUMP TO BLOCK #42
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #42 418-432, warpins: 1 ---
+			slot0.mask_.enabled = false
+			Color.New(1, 1, 1).a = 0
+			slot0.mask_.color = Color.New(1, 1, 1)
+			--- END OF BLOCK #42 ---
+
+			FLOW; TARGET BLOCK #43
+
+
+			--- BLOCK #43 433-438, warpins: 3 ---
+			slot15 = 1
+			--- END OF BLOCK #43 ---
+
+			if 1 < slot0.time_ then
+			JUMP TO BLOCK #44
+			else
+			JUMP TO BLOCK #46
+			end
+
+
+			--- BLOCK #44 439-443, warpins: 1 ---
+			--- END OF BLOCK #44 ---
+
+			if slot0.time_ <= slot14 + slot0 then
+			JUMP TO BLOCK #45
+			else
+			JUMP TO BLOCK #46
+			end
+
+
+			--- BLOCK #45 444-514, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604004].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #45 ---
+
+			FLOW; TARGET BLOCK #46
+
+
+			--- BLOCK #46 515-536, warpins: 3 ---
+			slot19 = string.split(slot17, ".")
+
+			--- END OF BLOCK #46 ---
+
+			if 4 > #string.split(slot17, "\n")
+
+			 then
+			JUMP TO BLOCK #47
+			else
+			JUMP TO BLOCK #48
+			end
+
+
+			--- BLOCK #47 537-540, warpins: 1 ---
+			--- END OF BLOCK #47 ---
+
+			if 4 <= #slot19 then
+			JUMP TO BLOCK #48
+			else
+			JUMP TO BLOCK #49
+			end
+
+
+			--- BLOCK #48 541-541, warpins: 2 ---
+			slot15 = slot15*3
+			--- END OF BLOCK #48 ---
+
+			FLOW; TARGET BLOCK #49
+
+
+			--- BLOCK #49 542-545, warpins: 2 ---
+			--- END OF BLOCK #49 ---
+
+			if slot14 <= slot0.time_ then
+			JUMP TO BLOCK #50
+			else
+			JUMP TO BLOCK #52
+			end
+
+
+			--- BLOCK #50 546-550, warpins: 1 ---
+			--- END OF BLOCK #50 ---
+
+			if slot0.time_ < slot14 + slot15 then
+			JUMP TO BLOCK #51
+			else
+			JUMP TO BLOCK #52
+			end
+
+
+			--- BLOCK #51 551-562, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot14)/slot15
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #51 ---
+
+			FLOW; TARGET BLOCK #52
+
+
+			--- BLOCK #52 563-567, warpins: 3 ---
+			--- END OF BLOCK #52 ---
+
+			if slot14 + slot15 <= slot0.time_ then
+			JUMP TO BLOCK #53
+			else
+			JUMP TO BLOCK #55
+			end
+
+
+			--- BLOCK #53 568-573, warpins: 1 ---
+			--- END OF BLOCK #53 ---
+
+			if slot0.time_ < slot14 + slot15 + slot0 then
+			JUMP TO BLOCK #54
+			else
+			JUMP TO BLOCK #55
+			end
+
+
+			--- BLOCK #54 574-587, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #54 ---
+
+			FLOW; TARGET BLOCK #55
+
+
+			--- BLOCK #55 588-588, warpins: 3 ---
+			return 
+			--- END OF BLOCK #55 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604005 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604005
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604006(slot0.Play1109604006)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3202cva")
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-94, warpins: 3 ---
+			slot6 = 0.25
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 95-99, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 100-184, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604005].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 185-206, warpins: 3 ---
+			slot10 = string.split(slot8, ".")
+
+			--- END OF BLOCK #18 ---
+
+			if 4 > #string.split(slot8, "\n")
+
+			 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 207-210, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if 4 <= #slot10 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 211-211, warpins: 2 ---
+			slot6 = slot6*3
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 212-215, warpins: 2 ---
+			--- END OF BLOCK #21 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 216-220, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 221-232, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot5)/slot6
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 233-237, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 238-243, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 244-257, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 258-258, warpins: 3 ---
+			return 
+			--- END OF BLOCK #27 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604006 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604006
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604007(slot0.Play1109604007)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.25
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604006].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604007 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604007
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604008(slot0.Play1109604008)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3202cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action6_2")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.725
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604007].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604008 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604008
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604009(slot0.Play1109604009)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-92, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 93-97, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 98-103, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action4_1")
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 104-109, warpins: 3 ---
+			slot6 = 0.875
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 110-114, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 115-185, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604008].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 186-207, warpins: 3 ---
+			slot10 = string.split(slot8, ".")
+
+			--- END OF BLOCK #18 ---
+
+			if 4 > #string.split(slot8, "\n")
+
+			 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 208-211, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if 4 <= #slot10 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 212-212, warpins: 2 ---
+			slot6 = slot6*3
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 213-216, warpins: 2 ---
+			--- END OF BLOCK #21 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 217-221, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 222-233, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot5)/slot6
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 234-238, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 239-244, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 245-258, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 259-259, warpins: 3 ---
+			return 
+			--- END OF BLOCK #27 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604009 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604009
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604010(slot0.Play1109604010)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.375
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604009].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604010 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604010
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604011(slot0.Play1109604011)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2102cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action4_2")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 1.475
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604010].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604011 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604011
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604012(slot0.Play1109604012)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 1.1
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604011].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604012 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604012
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604013(slot0.Play1109604013)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action5_1")
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-22, warpins: 3 ---
+			slot3 = 1.325
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 23-27, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 28-112, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604012].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 113-134, warpins: 3 ---
+			slot7 = string.split(slot5, ".")
+
+			--- END OF BLOCK #6 ---
+
+			if 4 > #string.split(slot5, "\n")
+
+			 then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 135-138, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if 4 <= #slot7 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 139-139, warpins: 2 ---
+			slot3 = slot3*3
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 140-143, warpins: 2 ---
+			--- END OF BLOCK #9 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 144-148, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 149-160, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot2)/slot3
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 161-165, warpins: 3 ---
+			--- END OF BLOCK #12 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 166-171, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 172-185, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 186-186, warpins: 3 ---
+			return 
+			--- END OF BLOCK #15 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604013 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604013
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604014(slot0.Play1109604014)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.05
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604013].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604014 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604014
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604015(slot0.Play1109604015)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3103cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action5_2")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 1
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604014].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604015 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604015
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604016(slot0.Play1109604016)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.4
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604015].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604016 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604016
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604017(slot0.Play1109604017)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action2_1")
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-22, warpins: 3 ---
+			slot3 = 0.7
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 23-27, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 28-98, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604016].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 99-120, warpins: 3 ---
+			slot7 = string.split(slot5, ".")
+
+			--- END OF BLOCK #6 ---
+
+			if 4 > #string.split(slot5, "\n")
+
+			 then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 121-124, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if 4 <= #slot7 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 125-125, warpins: 2 ---
+			slot3 = slot3*3
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 126-129, warpins: 2 ---
+			--- END OF BLOCK #9 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 130-134, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 135-146, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot2)/slot3
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 147-151, warpins: 3 ---
+			--- END OF BLOCK #12 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 152-157, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 158-171, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 172-172, warpins: 3 ---
+			return 
+			--- END OF BLOCK #15 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604017 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604017
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604018(slot0.Play1109604018)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.375
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604017].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604018 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604018
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604019(slot0.Play1109604019)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2103cva")
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-94, warpins: 3 ---
+			slot6 = 0.775
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 95-99, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 100-184, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604018].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 185-206, warpins: 3 ---
+			slot10 = string.split(slot8, ".")
+
+			--- END OF BLOCK #18 ---
+
+			if 4 > #string.split(slot8, "\n")
+
+			 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 207-210, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if 4 <= #slot10 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 211-211, warpins: 2 ---
+			slot6 = slot6*3
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 212-215, warpins: 2 ---
+			--- END OF BLOCK #21 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 216-220, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 221-232, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot5)/slot6
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 233-237, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 238-243, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 244-257, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 258-258, warpins: 3 ---
+			return 
+			--- END OF BLOCK #27 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604019 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604019
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604020(slot0.Play1109604020)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.7
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604019].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604020 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604020
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604021(slot0.Play1109604021)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2102cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action2_2")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.725
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604020].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604021 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604021
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604022(slot0.Play1109604022)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 1.025
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604021].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604022 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604022
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604023(slot0.Play1109604023)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3102cva")
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-22, warpins: 3 ---
+			slot3 = 0.65
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 23-27, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 28-112, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604022].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 113-134, warpins: 3 ---
+			slot7 = string.split(slot5, ".")
+
+			--- END OF BLOCK #6 ---
+
+			if 4 > #string.split(slot5, "\n")
+
+			 then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 135-138, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if 4 <= #slot7 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 139-139, warpins: 2 ---
+			slot3 = slot3*3
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 140-143, warpins: 2 ---
+			--- END OF BLOCK #9 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 144-148, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 149-160, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot2)/slot3
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 161-165, warpins: 3 ---
+			--- END OF BLOCK #12 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 166-171, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 172-185, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 186-186, warpins: 3 ---
+			return 
+			--- END OF BLOCK #15 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604023 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604023
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604024(slot0.Play1109604024)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.45
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604023].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604024 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604024
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604025(slot0.Play1109604025)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface0102cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action4_1")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 1.2
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604024].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604025 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604025
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604026(slot0.Play1109604026)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.7
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604025].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604026 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604026
+		slot1.duration_ = 0.999999999999
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-19, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			SetActive(slot0.choicesGo_, true)
+			--- END OF BLOCK #0 ---
+
+			for slot3, slot4 in ipairs(slot0.choices_)
+
+
+			LOOP BLOCK #1
+			GO OUT TO BLOCK #6
+
+
+			--- BLOCK #1 20-22, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot3 > 2 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 23-24, warpins: 1 ---
+			slot5 = false
+			--- END OF BLOCK #2 ---
+
+			UNCONDITIONAL JUMP; TARGET BLOCK #4
+
+
+			--- BLOCK #3 25-25, warpins: 1 ---
+			slot5 = true
+
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 26-29, warpins: 2 ---
+			SetActive(slot4.go, slot5)
+
+			--- END OF BLOCK #4 ---
+
+			FLOW; TARGET BLOCK #5
+
+
+			--- BLOCK #5 30-31, warpins: 2 ---
+			--- END OF BLOCK #5 ---
+
+			UNCONDITIONAL JUMP; TARGET BLOCK #0
+
+
+			--- BLOCK #6 32-58, warpins: 1 ---
+			slot0.choices_[1].txt.text = slot0:FormatText(StoryChoiceCfg[328].name)
+			slot0.choices_[1].txt.choices_[2].txt.text = slot0:FormatText(StoryChoiceCfg[329].name)
+
+			return 
+			--- END OF BLOCK #6 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604027(slot0.Play1109604027)
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-9, warpins: 2 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0 == 2 then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 10-14, warpins: 1 ---
+			slot0:Play1109604031(slot0.Play1109604031)
+
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 15-15, warpins: 2 ---
+			return 
+			--- END OF BLOCK #4 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-1, warpins: 1 ---
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604027 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604027
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604028(slot0.Play1109604028)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.625
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604027].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604028 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604028
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604029(slot0.Play1109604029)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface0202cva")
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-94, warpins: 3 ---
+			slot6 = 0.3
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 95-99, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 100-184, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604028].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 185-206, warpins: 3 ---
+			slot10 = string.split(slot8, ".")
+
+			--- END OF BLOCK #18 ---
+
+			if 4 > #string.split(slot8, "\n")
+
+			 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 207-210, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if 4 <= #slot10 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 211-211, warpins: 2 ---
+			slot6 = slot6*3
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 212-215, warpins: 2 ---
+			--- END OF BLOCK #21 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 216-220, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 221-232, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot5)/slot6
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 233-237, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 238-243, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 244-257, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 258-258, warpins: 3 ---
+			return 
+			--- END OF BLOCK #27 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604029 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604029
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604030(slot0.Play1109604030)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.6
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-169, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604029].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 170-191, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 192-195, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 196-196, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 197-200, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 201-205, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 206-217, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 218-222, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 223-228, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 229-242, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 243-243, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604030 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604030
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604032(slot0.Play1109604032)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3201cva")
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-22, warpins: 3 ---
+			slot3 = 1
+
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 23-27, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 28-38, warpins: 1 ---
+			slot0:AudioAction("play", "effect", "se_story_side_1096", "se_story_1096_surprise", "")
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 39-47, warpins: 3 ---
+			slot4 = manager.ui.mainCamera.transform
+			--- END OF BLOCK #6 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 48-52, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 53-56, warpins: 1 ---
+			slot0.var_.shakeOldPos = slot4.localPosition
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 57-61, warpins: 3 ---
+			slot6 = 0.6
+			--- END OF BLOCK #9 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 62-66, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 67-85, warpins: 1 ---
+			slot8, slot9 = math.modf(slot7)
+			slot4.localPosition = Vector3.New(slot9*0.13, slot9*0.13, slot9*0.13) + slot0.var_.shakeOldPos
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 86-90, warpins: 3 ---
+			--- END OF BLOCK #12 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 91-96, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 97-100, warpins: 1 ---
+			slot4.localPosition = slot0.var_.shakeOldPos
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 101-105, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 106-110, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 111-114, warpins: 1 ---
+			slot0.allBtn_.enabled = false
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 115-120, warpins: 3 ---
+			--- END OF BLOCK #18 ---
+
+			if slot7 + 0.6 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 121-126, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot7 + slot8 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 127-130, warpins: 1 ---
+			slot0.allBtn_.enabled = true
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 131-136, warpins: 3 ---
+			slot10 = 1.625
+			--- END OF BLOCK #21 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 137-141, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ <= slot9 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 142-212, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604030].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 213-234, warpins: 3 ---
+			slot14 = string.split(slot12, ".")
+
+			--- END OF BLOCK #24 ---
+
+			if 4 > #string.split(slot12, "\n")
+
+			 then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #25 235-238, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if 4 <= #slot14 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 239-239, warpins: 2 ---
+			slot10 = slot10*3
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 240-243, warpins: 2 ---
+			--- END OF BLOCK #27 ---
+
+			if slot9 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 244-248, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot9 + slot10 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 249-260, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot9)/slot10
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 261-265, warpins: 3 ---
+			--- END OF BLOCK #30 ---
+
+			if slot9 + slot10 <= slot0.time_ then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #31 266-271, warpins: 1 ---
+			--- END OF BLOCK #31 ---
+
+			if slot0.time_ < slot9 + slot10 + slot0 then
+			JUMP TO BLOCK #32
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #32 272-285, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #32 ---
+
+			FLOW; TARGET BLOCK #33
+
+
+			--- BLOCK #33 286-286, warpins: 3 ---
+			return 
+			--- END OF BLOCK #33 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604032 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604032
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604033(slot0.Play1109604033)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.65
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604032].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604033 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604033
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604034(slot0.Play1109604034)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3202cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action4_2")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.55
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604033].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604034 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604034
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604035(slot0.Play1109604035)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 1.25
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604034].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604035 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604035
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604036(slot0.Play1109604036)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.9
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604035].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604036 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604036
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604037(slot0.Play1109604037)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action5_1")
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-94, warpins: 3 ---
+			slot6 = 0.55
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 95-99, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 100-184, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604036].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 185-206, warpins: 3 ---
+			slot10 = string.split(slot8, ".")
+
+			--- END OF BLOCK #18 ---
+
+			if 4 > #string.split(slot8, "\n")
+
+			 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 207-210, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if 4 <= #slot10 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 211-211, warpins: 2 ---
+			slot6 = slot6*3
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 212-215, warpins: 2 ---
+			--- END OF BLOCK #21 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 216-220, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 221-232, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot5)/slot6
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 233-237, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 238-243, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 244-257, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 258-258, warpins: 3 ---
+			return 
+			--- END OF BLOCK #27 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604037 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604037
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604038(slot0.Play1109604038)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.1
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604037].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604038 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604038
+		slot1.duration_ = 9
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604039(slot0.Play1109604039)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0.bgs_.ST01 == nil then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 7-38, warpins: 1 ---
+			slot2 = Object.Instantiate(slot0.paintGo_)
+			slot2.GetComponent(slot2, "SpriteRenderer").sprite = getSpriteWithoutAtlas("Textures/Story/Background/" .. slot1)
+			slot2.name = slot1
+			slot2.transform.parent = slot0.stage_.transform
+			slot2.transform.localPosition = Vector3.New(0, 100, 0)
+			slot0.bgs_[slot1] = slot2
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 39-43, warpins: 2 ---
+			--- END OF BLOCK #2 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #14
+			end
+
+
+			--- BLOCK #3 44-48, warpins: 1 ---
+			--- END OF BLOCK #3 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #14
+			end
+
+
+			--- BLOCK #4 49-84, warpins: 1 ---
+			slot0.bgs_.ST01.transform.localPosition = Vector3.New(0, 0, 10) + Vector3.New(manager.ui.mainCamera.transform.localPosition.x, manager.ui.mainCamera.transform.localPosition.y, 0)
+			slot0.bgs_.ST01.transform.localEulerAngles = Vector3(0, 0, 0)
+
+			--- END OF BLOCK #4 ---
+
+			slot6 = if slot0.bgs_.ST01:GetComponent("SpriteRenderer")
+			 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #5 85-87, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			slot7 = if slot6.sprite then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #6 88-118, warpins: 1 ---
+			--- END OF BLOCK #6 ---
+
+			if (slot5.transform.localPosition - slot3.z*2*Mathf.Tan(manager.ui.mainCameraCom_.fieldOfView*0.5*Mathf.Deg2Rad)
+			)/slot6.sprite.bounds.size.y < (slot5.transform.localPosition - slot3.z*2*Mathf.Tan(manager.ui.mainCameraCom_.fieldOfView*0.5*Mathf.Deg2Rad)
+
+			*manager.ui.mainCameraCom_.aspect)/slot6.sprite.bounds.size.x then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 119-120, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			slot16 = if not slot14 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 121-121, warpins: 2 ---
+			slot16 = slot15
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 122-129, warpins: 2 ---
+			slot5.transform.localScale = Vector3.New(slot16, slot16, 0)
+
+			--- END OF BLOCK #9 ---
+
+			FLOW; TARGET BLOCK #10
+
+
+			--- BLOCK #10 130-134, warpins: 3 ---
+			--- END OF BLOCK #10 ---
+
+			for slot10, slot11 in pairs(slot0.bgs_)
+
+
+			LOOP BLOCK #11
+			GO OUT TO BLOCK #14
+
+
+			--- BLOCK #11 135-136, warpins: 1 ---
+			--- END OF BLOCK #11 ---
+
+			if slot10 ~= "ST01" then
+			JUMP TO BLOCK #12
+			else
+			JUMP TO BLOCK #13
+			end
+
+
+			--- BLOCK #12 137-144, warpins: 1 ---
+			slot11.transform.localPosition = Vector3.New(0, 100, 0)
+			--- END OF BLOCK #12 ---
+
+			FLOW; TARGET BLOCK #13
+
+
+			--- BLOCK #13 145-146, warpins: 3 ---
+			--- END OF BLOCK #13 ---
+
+			UNCONDITIONAL JUMP; TARGET BLOCK #10
+
+
+			--- BLOCK #14 147-151, warpins: 3 ---
+			--- END OF BLOCK #14 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #15
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #15 152-156, warpins: 1 ---
+			--- END OF BLOCK #15 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 157-169, warpins: 1 ---
+			slot0.mask_.enabled = true
+			slot0.mask_.raycastTarget = true
+
+			slot0:SetGaussion(false)
+
+			--- END OF BLOCK #16 ---
+
+			FLOW; TARGET BLOCK #17
+
+
+			--- BLOCK #17 170-174, warpins: 3 ---
+			slot4 = 2
+			--- END OF BLOCK #17 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #18
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #18 175-179, warpins: 1 ---
+			--- END OF BLOCK #18 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 180-199, warpins: 1 ---
+			Color.New(0, 0, 0).a = Mathf.Lerp(0, 1, (slot0.time_ - slot3)/slot4)
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #19 ---
+
+			FLOW; TARGET BLOCK #20
+
+
+			--- BLOCK #20 200-204, warpins: 3 ---
+			--- END OF BLOCK #20 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #21
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #21 205-210, warpins: 1 ---
+			--- END OF BLOCK #21 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 211-221, warpins: 1 ---
+			Color.New(0, 0, 0).a = 1
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #22 ---
+
+			FLOW; TARGET BLOCK #23
+
+
+			--- BLOCK #23 222-226, warpins: 3 ---
+			--- END OF BLOCK #23 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #24
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #24 227-231, warpins: 1 ---
+			--- END OF BLOCK #24 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #25 232-244, warpins: 1 ---
+			slot0.mask_.enabled = true
+			slot0.mask_.raycastTarget = true
+
+			slot0:SetGaussion(false)
+
+			--- END OF BLOCK #25 ---
+
+			FLOW; TARGET BLOCK #26
+
+
+			--- BLOCK #26 245-249, warpins: 3 ---
+			slot6 = 2
+			--- END OF BLOCK #26 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #27
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #27 250-254, warpins: 1 ---
+			--- END OF BLOCK #27 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #28 255-274, warpins: 1 ---
+			Color.New(0, 0, 0).a = Mathf.Lerp(1, 0, (slot0.time_ - slot5)/slot6)
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #28 ---
+
+			FLOW; TARGET BLOCK #29
+
+
+			--- BLOCK #29 275-279, warpins: 3 ---
+			--- END OF BLOCK #29 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #30
+			else
+			JUMP TO BLOCK #32
+			end
+
+
+			--- BLOCK #30 280-285, warpins: 1 ---
+			--- END OF BLOCK #30 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #32
+			end
+
+
+			--- BLOCK #31 286-300, warpins: 1 ---
+			slot0.mask_.enabled = false
+			Color.New(0, 0, 0).a = 0
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #31 ---
+
+			FLOW; TARGET BLOCK #32
+
+
+			--- BLOCK #32 301-309, warpins: 3 ---
+			slot7 = slot0.actors_.1096ui_story.transform
+			--- END OF BLOCK #32 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #33
+			else
+			JUMP TO BLOCK #35
+			end
+
+
+			--- BLOCK #33 310-314, warpins: 1 ---
+			--- END OF BLOCK #33 ---
+
+			if slot0.time_ <= slot8 + slot0 then
+			JUMP TO BLOCK #34
+			else
+			JUMP TO BLOCK #35
+			end
+
+
+			--- BLOCK #34 315-318, warpins: 1 ---
+			slot0.var_.moveOldPos1096ui_story = slot7.localPosition
+			--- END OF BLOCK #34 ---
+
+			FLOW; TARGET BLOCK #35
+
+
+			--- BLOCK #35 319-323, warpins: 3 ---
+			slot9 = 0.001
+			--- END OF BLOCK #35 ---
+
+			if slot8 <= slot0.time_ then
+			JUMP TO BLOCK #36
+			else
+			JUMP TO BLOCK #38
+			end
+
+
+			--- BLOCK #36 324-328, warpins: 1 ---
+			--- END OF BLOCK #36 ---
+
+			if slot0.time_ < slot8 + slot9 then
+			JUMP TO BLOCK #37
+			else
+			JUMP TO BLOCK #38
+			end
+
+
+			--- BLOCK #37 329-367, warpins: 1 ---
+			slot7.localPosition = Vector3.Lerp(slot0.var_.moveOldPos1096ui_story, slot11, slot10)
+			slot7.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot7.position.x, manager.ui.mainCamera.transform.position - slot7.position.y, manager.ui.mainCamera.transform.position - slot7.position.z)
+			slot7.localEulerAngles.z = 0
+			slot7.localEulerAngles.x = 0
+			slot7.localEulerAngles = slot7.localEulerAngles
+			--- END OF BLOCK #37 ---
+
+			FLOW; TARGET BLOCK #38
+
+
+			--- BLOCK #38 368-372, warpins: 3 ---
+			--- END OF BLOCK #38 ---
+
+			if slot8 + slot9 <= slot0.time_ then
+			JUMP TO BLOCK #39
+			else
+			JUMP TO BLOCK #41
+			end
+
+
+			--- BLOCK #39 373-378, warpins: 1 ---
+			--- END OF BLOCK #39 ---
+
+			if slot0.time_ < slot8 + slot9 + slot0 then
+			JUMP TO BLOCK #40
+			else
+			JUMP TO BLOCK #41
+			end
+
+
+			--- BLOCK #40 379-405, warpins: 1 ---
+			slot7.localPosition = Vector3.New(0, 100, 0)
+			slot7.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot7.position.x, manager.ui.mainCamera.transform.position - slot7.position.y, manager.ui.mainCamera.transform.position - slot7.position.z)
+			slot7.localEulerAngles.z = 0
+			slot7.localEulerAngles.x = 0
+			slot7.localEulerAngles = slot7.localEulerAngles
+
+			--- END OF BLOCK #40 ---
+
+			FLOW; TARGET BLOCK #41
+
+
+			--- BLOCK #41 406-410, warpins: 3 ---
+			--- END OF BLOCK #41 ---
+
+			if slot0.frameCnt_ <= 1 then
+			JUMP TO BLOCK #42
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #42 411-416, warpins: 1 ---
+			slot0.dialog_:SetActive(false)
+
+			--- END OF BLOCK #42 ---
+
+			FLOW; TARGET BLOCK #43
+
+
+			--- BLOCK #43 417-422, warpins: 2 ---
+			slot11 = 0.7
+
+			--- END OF BLOCK #43 ---
+
+			if 4 < slot0.time_ then
+			JUMP TO BLOCK #44
+			else
+			JUMP TO BLOCK #46
+			end
+
+
+			--- BLOCK #44 423-427, warpins: 1 ---
+			--- END OF BLOCK #44 ---
+
+			if slot0.time_ <= slot10 + slot0 then
+			JUMP TO BLOCK #45
+			else
+			JUMP TO BLOCK #46
+			end
+
+
+			--- BLOCK #45 428-545, warpins: 1 ---
+			slot0.dialog_:SetActive(true)
+
+			slot0.dialog_.transform.localScale = Vector3(0.8, 0.95, 1)
+
+			LeanTween.scale(slot0.dialog_, Vector3.one, 0.2)
+
+			slot12 = LeanTween.value(slot0.dialog_, 0, 1, 0.3)
+
+			slot12.setOnUpdate(slot12, LuaHelper.FloatAction(function (slot0)
+				--- BLOCK #0 1-4, warpins: 1 ---
+				slot0.dialogCg_.alpha = slot0
+
+				return 
+				--- END OF BLOCK #0 ---
+
+
+
+			end))
+			slot12.setOnComplete(slot12, System.Action(function ()
+				--- BLOCK #0 1-15, warpins: 1 ---
+				LeanTween.cancel(slot0.dialog_)
+				slot0.dialog_:setOnUpdate(nil):setOnComplete(nil)
+
+				return 
+				--- END OF BLOCK #0 ---
+
+
+
+			end))
+
+			slot0.duration_ = slot0.duration_ + 0.3
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604038].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #45 ---
+
+			FLOW; TARGET BLOCK #46
+
+
+			--- BLOCK #46 546-568, warpins: 3 ---
+			slot10 = slot10 + 0.3
+			slot15 = string.split(slot13, ".")
+
+			--- END OF BLOCK #46 ---
+
+			if 4 > #string.split(slot13, "\n")
+
+			 then
+			JUMP TO BLOCK #47
+			else
+			JUMP TO BLOCK #48
+			end
+
+
+			--- BLOCK #47 569-572, warpins: 1 ---
+			--- END OF BLOCK #47 ---
+
+			if 4 <= #slot15 then
+			JUMP TO BLOCK #48
+			else
+			JUMP TO BLOCK #49
+			end
+
+
+			--- BLOCK #48 573-573, warpins: 2 ---
+			slot11 = slot11*3
+			--- END OF BLOCK #48 ---
+
+			FLOW; TARGET BLOCK #49
+
+
+			--- BLOCK #49 574-577, warpins: 2 ---
+			--- END OF BLOCK #49 ---
+
+			if slot10 <= slot0.time_ then
+			JUMP TO BLOCK #50
+			else
+			JUMP TO BLOCK #52
+			end
+
+
+			--- BLOCK #50 578-582, warpins: 1 ---
+			--- END OF BLOCK #50 ---
+
+			if slot0.time_ < slot10 + slot11 then
+			JUMP TO BLOCK #51
+			else
+			JUMP TO BLOCK #52
+			end
+
+
+			--- BLOCK #51 583-594, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot10)/slot11
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #51 ---
+
+			FLOW; TARGET BLOCK #52
+
+
+			--- BLOCK #52 595-599, warpins: 3 ---
+			--- END OF BLOCK #52 ---
+
+			if slot10 + slot11 <= slot0.time_ then
+			JUMP TO BLOCK #53
+			else
+			JUMP TO BLOCK #55
+			end
+
+
+			--- BLOCK #53 600-605, warpins: 1 ---
+			--- END OF BLOCK #53 ---
+
+			if slot0.time_ < slot10 + slot11 + slot0 then
+			JUMP TO BLOCK #54
+			else
+			JUMP TO BLOCK #55
+			end
+
+
+			--- BLOCK #54 606-619, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #54 ---
+
+			FLOW; TARGET BLOCK #55
+
+
+			--- BLOCK #55 620-620, warpins: 3 ---
+			return 
+			--- END OF BLOCK #55 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604039 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604039
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604040(slot0.Play1109604040)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0.actors_.1148ui_story == nil then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 7-47, warpins: 1 ---
+			slot2 = Object.Instantiate(Asset.Load("Char/" .. slot1), slot0.stage_.transform)
+			slot2.name = slot1
+			slot2.transform.localPosition = Vector3.New(0, 100, 0)
+			slot0.actors_[slot1] = slot2
+			slot2.GetComponentInChildren(slot2, typeof(CharacterEffect)).enabled = true
+
+			--- END OF BLOCK #1 ---
+
+			slot4 = if GameObjectTools.GetOrAddComponent(slot2, typeof(DynamicBoneHelper))
+			 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 48-51, warpins: 1 ---
+			slot4.EnableDynamicBone(slot4, false)
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 52-94, warpins: 2 ---
+			slot0:ShowWeapon(slot3.transform, false)
+
+			slot0.var_[slot1 .. "Animator"] = slot3.gameObject:GetComponent(typeof(UnityEngine.Animator))
+			slot0.var_[slot1 .. "Animator"].applyRootMotion = true
+			slot0.var_[slot1 .. "LipSync"] = slot3.gameObject:GetComponentInChildren(typeof(RogoDigital.Lipsync.LipSync))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 95-102, warpins: 2 ---
+			slot2 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #4 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 103-107, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 108-112, warpins: 1 ---
+			--- END OF BLOCK #6 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 113-121, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot2.GetComponentInChildren(slot2, typeof(CharacterEffect))
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 122-126, warpins: 4 ---
+			slot4 = 0.034
+			--- END OF BLOCK #8 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 127-131, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 132-140, warpins: 1 ---
+			slot5 = (slot0.time_ - slot3)/slot4
+			--- END OF BLOCK #10 ---
+
+			slot6 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 141-145, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 146-150, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #13 151-156, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #14 157-161, warpins: 1 ---
+			--- END OF BLOCK #14 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #15
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #15 162-166, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #15 ---
+
+			FLOW; TARGET BLOCK #16
+
+
+			--- BLOCK #16 167-172, warpins: 4 ---
+			slot6 = 0.275
+			--- END OF BLOCK #16 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #19
+			end
+
+
+			--- BLOCK #17 173-177, warpins: 1 ---
+			--- END OF BLOCK #17 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #18
+			else
+			JUMP TO BLOCK #19
+			end
+
+
+			--- BLOCK #18 178-276, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, true)
+			slot0.iconController_:SetSelectedState("hero")
+
+			slot0.icon_.sprite = getSpriteWithoutAtlas("Textures/Story/Character/" .. "story_1148")
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604039].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #18 ---
+
+			FLOW; TARGET BLOCK #19
+
+
+			--- BLOCK #19 277-298, warpins: 3 ---
+			slot10 = string.split(slot8, ".")
+
+			--- END OF BLOCK #19 ---
+
+			if 4 > #string.split(slot8, "\n")
+
+			 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 299-302, warpins: 1 ---
+			--- END OF BLOCK #20 ---
+
+			if 4 <= #slot10 then
+			JUMP TO BLOCK #21
+			else
+			JUMP TO BLOCK #22
+			end
+
+
+			--- BLOCK #21 303-303, warpins: 2 ---
+			slot6 = slot6*3
+			--- END OF BLOCK #21 ---
+
+			FLOW; TARGET BLOCK #22
+
+
+			--- BLOCK #22 304-307, warpins: 2 ---
+			--- END OF BLOCK #22 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #25
+			end
+
+
+			--- BLOCK #23 308-312, warpins: 1 ---
+			--- END OF BLOCK #23 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #24
+			else
+			JUMP TO BLOCK #25
+			end
+
+
+			--- BLOCK #24 313-324, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot5)/slot6
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #24 ---
+
+			FLOW; TARGET BLOCK #25
+
+
+			--- BLOCK #25 325-329, warpins: 3 ---
+			--- END OF BLOCK #25 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #28
+			end
+
+
+			--- BLOCK #26 330-335, warpins: 1 ---
+			--- END OF BLOCK #26 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #27
+			else
+			JUMP TO BLOCK #28
+			end
+
+
+			--- BLOCK #27 336-349, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #27 ---
+
+			FLOW; TARGET BLOCK #28
+
+
+			--- BLOCK #28 350-350, warpins: 3 ---
+			return 
+			--- END OF BLOCK #28 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604040 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604040
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604041(slot0.Play1109604041)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.575
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604040].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604041 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604041
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604042(slot0.Play1109604042)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.0166666666666667
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-81, warpins: 4 ---
+			slot4 = slot0.actors_.1148ui_story.transform
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 82-86, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 87-103, warpins: 1 ---
+			slot0.var_.moveOldPos1148ui_story = slot4.localPosition
+
+			slot0:ShowWeapon(slot0.var_[slot6 .. "Animator"].transform, false)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 104-108, warpins: 3 ---
+			slot6 = 0.001
+			--- END OF BLOCK #15 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 109-113, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 114-152, warpins: 1 ---
+			slot4.localPosition = Vector3.Lerp(slot0.var_.moveOldPos1148ui_story, slot8, slot7)
+			slot4.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot4.position.x, manager.ui.mainCamera.transform.position - slot4.position.y, manager.ui.mainCamera.transform.position - slot4.position.z)
+			slot4.localEulerAngles.z = 0
+			slot4.localEulerAngles.x = 0
+			slot4.localEulerAngles = slot4.localEulerAngles
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 153-157, warpins: 3 ---
+			--- END OF BLOCK #18 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 158-163, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 164-190, warpins: 1 ---
+			slot4.localPosition = Vector3.New(0, -0.8, -6.2)
+			slot4.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot4.position.x, manager.ui.mainCamera.transform.position - slot4.position.y, manager.ui.mainCamera.transform.position - slot4.position.z)
+			slot4.localEulerAngles.z = 0
+			slot4.localEulerAngles.x = 0
+			slot4.localEulerAngles = slot4.localEulerAngles
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 191-195, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 196-200, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 201-206, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action2_1")
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 207-214, warpins: 3 ---
+			slot8 = slot0.actors_.1148ui_story
+
+			--- END OF BLOCK #24 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #25 215-219, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ <= slot9 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #26 220-227, warpins: 1 ---
+			--- END OF BLOCK #26 ---
+
+			slot10 = if slot8.GetComponentInChildren(slot8, typeof(CharacterEffect))
+
+			 then
+			JUMP TO BLOCK #27
+			else
+			JUMP TO BLOCK #28
+			end
+
+
+			--- BLOCK #27 228-234, warpins: 1 ---
+			slot0.var_.alphaOldValue1148ui_story = slot10.ditherAlpha
+			slot0.var_.characterEffect1148ui_story = slot10
+			--- END OF BLOCK #27 ---
+
+			FLOW; TARGET BLOCK #28
+
+
+			--- BLOCK #28 235-238, warpins: 2 ---
+			slot0.var_.alphaOldValue1148ui_story = 0
+			--- END OF BLOCK #28 ---
+
+			FLOW; TARGET BLOCK #29
+
+
+			--- BLOCK #29 239-243, warpins: 3 ---
+			slot10 = 0.0166666666666667
+			--- END OF BLOCK #29 ---
+
+			if slot9 <= slot0.time_ then
+			JUMP TO BLOCK #30
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #30 244-248, warpins: 1 ---
+			--- END OF BLOCK #30 ---
+
+			if slot0.time_ < slot9 + slot10 then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #31 249-265, warpins: 1 ---
+			slot12 = Mathf.Lerp(slot0.var_.alphaOldValue1148ui_story, 1, (slot0.time_ - slot9)/slot10)
+			--- END OF BLOCK #31 ---
+
+			slot13 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #32
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #32 266-269, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.ditherAlpha = slot12
+			--- END OF BLOCK #32 ---
+
+			FLOW; TARGET BLOCK #33
+
+
+			--- BLOCK #33 270-274, warpins: 4 ---
+			--- END OF BLOCK #33 ---
+
+			if slot9 + slot10 <= slot0.time_ then
+			JUMP TO BLOCK #34
+			else
+			JUMP TO BLOCK #37
+			end
+
+
+			--- BLOCK #34 275-280, warpins: 1 ---
+			--- END OF BLOCK #34 ---
+
+			if slot0.time_ < slot9 + slot10 + slot0 then
+			JUMP TO BLOCK #35
+			else
+			JUMP TO BLOCK #37
+			end
+
+
+			--- BLOCK #35 281-285, warpins: 1 ---
+			--- END OF BLOCK #35 ---
+
+			slot11 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #36
+			else
+			JUMP TO BLOCK #37
+			end
+
+
+			--- BLOCK #36 286-290, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.ditherAlpha = 1
+
+			--- END OF BLOCK #36 ---
+
+			FLOW; TARGET BLOCK #37
+
+
+			--- BLOCK #37 291-295, warpins: 4 ---
+			--- END OF BLOCK #37 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #38
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #38 296-300, warpins: 1 ---
+			--- END OF BLOCK #38 ---
+
+			if slot0.time_ <= slot11 + slot0 then
+			JUMP TO BLOCK #39
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #39 301-306, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3202cva")
+
+			--- END OF BLOCK #39 ---
+
+			FLOW; TARGET BLOCK #40
+
+
+			--- BLOCK #40 307-312, warpins: 3 ---
+			slot13 = 0.625
+			--- END OF BLOCK #40 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #41
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #41 313-317, warpins: 1 ---
+			--- END OF BLOCK #41 ---
+
+			if slot0.time_ <= slot12 + slot0 then
+			JUMP TO BLOCK #42
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #42 318-402, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604041].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #42 ---
+
+			FLOW; TARGET BLOCK #43
+
+
+			--- BLOCK #43 403-424, warpins: 3 ---
+			slot17 = string.split(slot15, ".")
+
+			--- END OF BLOCK #43 ---
+
+			if 4 > #string.split(slot15, "\n")
+
+			 then
+			JUMP TO BLOCK #44
+			else
+			JUMP TO BLOCK #45
+			end
+
+
+			--- BLOCK #44 425-428, warpins: 1 ---
+			--- END OF BLOCK #44 ---
+
+			if 4 <= #slot17 then
+			JUMP TO BLOCK #45
+			else
+			JUMP TO BLOCK #46
+			end
+
+
+			--- BLOCK #45 429-429, warpins: 2 ---
+			slot13 = slot13*3
+			--- END OF BLOCK #45 ---
+
+			FLOW; TARGET BLOCK #46
+
+
+			--- BLOCK #46 430-433, warpins: 2 ---
+			--- END OF BLOCK #46 ---
+
+			if slot12 <= slot0.time_ then
+			JUMP TO BLOCK #47
+			else
+			JUMP TO BLOCK #49
+			end
+
+
+			--- BLOCK #47 434-438, warpins: 1 ---
+			--- END OF BLOCK #47 ---
+
+			if slot0.time_ < slot12 + slot13 then
+			JUMP TO BLOCK #48
+			else
+			JUMP TO BLOCK #49
+			end
+
+
+			--- BLOCK #48 439-450, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot12)/slot13
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #48 ---
+
+			FLOW; TARGET BLOCK #49
+
+
+			--- BLOCK #49 451-455, warpins: 3 ---
+			--- END OF BLOCK #49 ---
+
+			if slot12 + slot13 <= slot0.time_ then
+			JUMP TO BLOCK #50
+			else
+			JUMP TO BLOCK #52
+			end
+
+
+			--- BLOCK #50 456-461, warpins: 1 ---
+			--- END OF BLOCK #50 ---
+
+			if slot0.time_ < slot12 + slot13 + slot0 then
+			JUMP TO BLOCK #51
+			else
+			JUMP TO BLOCK #52
+			end
+
+
+			--- BLOCK #51 462-475, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #51 ---
+
+			FLOW; TARGET BLOCK #52
+
+
+			--- BLOCK #52 476-476, warpins: 3 ---
+			return 
+			--- END OF BLOCK #52 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604042 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604042
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604043(slot0.Play1109604043)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.425
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604042].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604043 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604043
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604044(slot0.Play1109604044)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action2_2")
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-21, warpins: 3 ---
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 22-26, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 27-32, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2101cva")
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 33-38, warpins: 3 ---
+			slot4 = 0.75
+			--- END OF BLOCK #6 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 39-43, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 44-114, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604043].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 115-136, warpins: 3 ---
+			slot8 = string.split(slot6, ".")
+
+			--- END OF BLOCK #9 ---
+
+			if 4 > #string.split(slot6, "\n")
+
+			 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #11
+			end
+
+
+			--- BLOCK #10 137-140, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if 4 <= #slot8 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 141-141, warpins: 2 ---
+			slot4 = slot4*3
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 142-145, warpins: 2 ---
+			--- END OF BLOCK #12 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 146-150, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 151-162, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot3)/slot4
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 163-167, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 168-173, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 174-187, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 188-188, warpins: 3 ---
+			return 
+			--- END OF BLOCK #18 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604044 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604044
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604045(slot0.Play1109604045)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2102cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action7_1")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.175
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604044].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604045 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604045
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604046(slot0.Play1109604046)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.725
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604045].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604046 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604046
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604047(slot0.Play1109604047)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action7_2")
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-21, warpins: 3 ---
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 22-26, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 27-32, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface0201cva")
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 33-38, warpins: 3 ---
+			slot4 = 0.45
+			--- END OF BLOCK #6 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 39-43, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 44-114, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604046].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 115-136, warpins: 3 ---
+			slot8 = string.split(slot6, ".")
+
+			--- END OF BLOCK #9 ---
+
+			if 4 > #string.split(slot6, "\n")
+
+			 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #11
+			end
+
+
+			--- BLOCK #10 137-140, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if 4 <= #slot8 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 141-141, warpins: 2 ---
+			slot4 = slot4*3
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 142-145, warpins: 2 ---
+			--- END OF BLOCK #12 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 146-150, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 151-162, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot3)/slot4
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 163-167, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 168-173, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 174-187, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 188-188, warpins: 3 ---
+			return 
+			--- END OF BLOCK #18 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604047 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604047
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604048(slot0.Play1109604048)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 1.35
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604047].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604048 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604048
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604049(slot0.Play1109604049)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1202cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action4_1")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.25
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604048].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604049 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604049
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604050(slot0.Play1109604050)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 1.875
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604049].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604050 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604050
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604051(slot0.Play1109604051)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action4_2")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2102cva")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.825
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604050].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604051 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604051
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604052(slot0.Play1109604052)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1203cva")
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-21, warpins: 3 ---
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 22-26, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 27-32, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action9_1")
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 33-38, warpins: 3 ---
+			slot4 = 0.175
+			--- END OF BLOCK #6 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 39-43, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 44-128, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604051].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 129-150, warpins: 3 ---
+			slot8 = string.split(slot6, ".")
+
+			--- END OF BLOCK #9 ---
+
+			if 4 > #string.split(slot6, "\n")
+
+			 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #11
+			end
+
+
+			--- BLOCK #10 151-154, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if 4 <= #slot8 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 155-155, warpins: 2 ---
+			slot4 = slot4*3
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 156-159, warpins: 2 ---
+			--- END OF BLOCK #12 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 160-164, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 165-176, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot3)/slot4
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 177-181, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 182-187, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 188-201, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 202-202, warpins: 3 ---
+			return 
+			--- END OF BLOCK #18 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604052 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604052
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604053(slot0.Play1109604053)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 0.7
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-169, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604052].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 170-191, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 192-195, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 196-196, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 197-200, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 201-205, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 206-217, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 218-222, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 223-228, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 229-242, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 243-243, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604053 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604053
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604054(slot0.Play1109604054)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3201cva")
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-21, warpins: 3 ---
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 22-26, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 27-32, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action9_2")
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 33-38, warpins: 3 ---
+			slot4 = 0.9
+			--- END OF BLOCK #6 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 39-43, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 44-128, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604053].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 129-150, warpins: 3 ---
+			slot8 = string.split(slot6, ".")
+
+			--- END OF BLOCK #9 ---
+
+			if 4 > #string.split(slot6, "\n")
+
+			 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #11
+			end
+
+
+			--- BLOCK #10 151-154, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if 4 <= #slot8 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 155-155, warpins: 2 ---
+			slot4 = slot4*3
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 156-159, warpins: 2 ---
+			--- END OF BLOCK #12 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 160-164, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 165-176, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot3)/slot4
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 177-181, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 182-187, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 188-201, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 202-202, warpins: 3 ---
+			return 
+			--- END OF BLOCK #18 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604054 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604054
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604055(slot0.Play1109604055)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2102cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action5_1")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.075
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604054].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604055 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604055
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604056(slot0.Play1109604056)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action5_2")
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-22, warpins: 3 ---
+			slot3 = 1.175
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 23-27, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 28-112, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604055].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 113-134, warpins: 3 ---
+			slot7 = string.split(slot5, ".")
+
+			--- END OF BLOCK #6 ---
+
+			if 4 > #string.split(slot5, "\n")
+
+			 then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 135-138, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if 4 <= #slot7 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 139-139, warpins: 2 ---
+			slot3 = slot3*3
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 140-143, warpins: 2 ---
+			--- END OF BLOCK #9 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 144-148, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 149-160, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot2)/slot3
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 161-165, warpins: 3 ---
+			--- END OF BLOCK #12 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 166-171, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 172-185, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 186-186, warpins: 3 ---
+			return 
+			--- END OF BLOCK #15 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604056 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604056
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604057(slot0.Play1109604057)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1303cva")
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-21, warpins: 3 ---
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 22-26, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 27-32, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action4_1")
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 33-38, warpins: 3 ---
+			slot4 = 1.3
+			--- END OF BLOCK #6 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 39-43, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 44-128, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604056].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 129-150, warpins: 3 ---
+			slot8 = string.split(slot6, ".")
+
+			--- END OF BLOCK #9 ---
+
+			if 4 > #string.split(slot6, "\n")
+
+			 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #11
+			end
+
+
+			--- BLOCK #10 151-154, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if 4 <= #slot8 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 155-155, warpins: 2 ---
+			slot4 = slot4*3
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 156-159, warpins: 2 ---
+			--- END OF BLOCK #12 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 160-164, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 165-176, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot3)/slot4
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 177-181, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 182-187, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 188-201, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 202-202, warpins: 3 ---
+			return 
+			--- END OF BLOCK #18 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604057 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604057
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604058(slot0.Play1109604058)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = 0.5
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-92, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 93-97, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 98-103, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action4_2")
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 104-109, warpins: 3 ---
+			slot6 = 0.375
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 110-114, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 115-199, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604057].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 200-221, warpins: 3 ---
+			slot10 = string.split(slot8, ".")
+
+			--- END OF BLOCK #18 ---
+
+			if 4 > #string.split(slot8, "\n")
+
+			 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 222-225, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if 4 <= #slot10 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 226-226, warpins: 2 ---
+			slot6 = slot6*3
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 227-230, warpins: 2 ---
+			--- END OF BLOCK #21 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 231-235, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 236-247, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot5)/slot6
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 248-252, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 253-258, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 259-272, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 273-273, warpins: 3 ---
+			return 
+			--- END OF BLOCK #27 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604058 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604058
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604059(slot0.Play1109604059)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2102cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action2_1")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.925
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604058].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604059 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604059
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604060(slot0.Play1109604060)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = 0.5
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-92, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 93-97, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 98-103, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1101cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 104-108, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 109-113, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 114-119, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action2_2")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 120-125, warpins: 3 ---
+			slot7 = 0.8
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 126-130, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 131-215, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604059].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 216-237, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 238-241, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 242-242, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 243-246, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 247-251, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 252-263, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 264-268, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 269-274, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 275-288, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 289-289, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604060 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604060
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604061(slot0.Play1109604061)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-9, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story.transform
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 10-14, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 15-18, warpins: 1 ---
+			slot0.var_.moveOldPos1148ui_story = slot1.localPosition
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 19-23, warpins: 3 ---
+			slot3 = 0.001
+			--- END OF BLOCK #3 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 24-28, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 29-67, warpins: 1 ---
+			slot1.localPosition = Vector3.Lerp(slot0.var_.moveOldPos1148ui_story, slot5, slot4)
+			slot1.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot1.position.x, manager.ui.mainCamera.transform.position - slot1.position.y, manager.ui.mainCamera.transform.position - slot1.position.z)
+			slot1.localEulerAngles.z = 0
+			slot1.localEulerAngles.x = 0
+			slot1.localEulerAngles = slot1.localEulerAngles
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 68-72, warpins: 3 ---
+			--- END OF BLOCK #6 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 73-78, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 79-105, warpins: 1 ---
+			slot1.localPosition = Vector3.New(0, 100, 0)
+			slot1.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot1.position.x, manager.ui.mainCamera.transform.position - slot1.position.y, manager.ui.mainCamera.transform.position - slot1.position.z)
+			slot1.localEulerAngles.z = 0
+			slot1.localEulerAngles.x = 0
+			slot1.localEulerAngles = slot1.localEulerAngles
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 106-111, warpins: 3 ---
+			slot5 = 0.625
+			--- END OF BLOCK #9 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 112-116, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 117-187, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604060].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 188-209, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #12 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #14
+			end
+
+
+			--- BLOCK #13 210-213, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 214-214, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 215-218, warpins: 2 ---
+			--- END OF BLOCK #15 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 219-223, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 224-235, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 236-240, warpins: 3 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 241-246, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 247-260, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 261-261, warpins: 3 ---
+			return 
+			--- END OF BLOCK #21 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604061 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604061
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604062(slot0.Play1109604062)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action1_1")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3101cva")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-113, warpins: 3 ---
+			slot6 = slot0.actors_.1096ui_story.transform
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 114-118, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 119-122, warpins: 1 ---
+			slot0.var_.moveOldPos1096ui_story = slot6.localPosition
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 123-127, warpins: 3 ---
+			slot8 = 0.001
+			--- END OF BLOCK #21 ---
+
+			if slot7 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 128-132, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot7 + slot8 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 133-171, warpins: 1 ---
+			slot6.localPosition = Vector3.Lerp(slot0.var_.moveOldPos1096ui_story, slot10, slot9)
+			slot6.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot6.position.x, manager.ui.mainCamera.transform.position - slot6.position.y, manager.ui.mainCamera.transform.position - slot6.position.z)
+			slot6.localEulerAngles.z = 0
+			slot6.localEulerAngles.x = 0
+			slot6.localEulerAngles = slot6.localEulerAngles
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 172-176, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot7 + slot8 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 177-182, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot7 + slot8 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 183-209, warpins: 1 ---
+			slot6.localPosition = Vector3.New(0, -1.13, -5.6)
+			slot6.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot6.position.x, manager.ui.mainCamera.transform.position - slot6.position.y, manager.ui.mainCamera.transform.position - slot6.position.z)
+			slot6.localEulerAngles.z = 0
+			slot6.localEulerAngles.x = 0
+			slot6.localEulerAngles = slot6.localEulerAngles
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 210-215, warpins: 3 ---
+			slot10 = 0.05
+			--- END OF BLOCK #27 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 216-220, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ <= slot9 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 221-305, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604061].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 306-327, warpins: 3 ---
+			slot14 = string.split(slot12, ".")
+
+			--- END OF BLOCK #30 ---
+
+			if 4 > #string.split(slot12, "\n")
+
+			 then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #32
+			end
+
+
+			--- BLOCK #31 328-331, warpins: 1 ---
+			--- END OF BLOCK #31 ---
+
+			if 4 <= #slot14 then
+			JUMP TO BLOCK #32
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #32 332-332, warpins: 2 ---
+			slot10 = slot10*3
+			--- END OF BLOCK #32 ---
+
+			FLOW; TARGET BLOCK #33
+
+
+			--- BLOCK #33 333-336, warpins: 2 ---
+			--- END OF BLOCK #33 ---
+
+			if slot9 <= slot0.time_ then
+			JUMP TO BLOCK #34
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #34 337-341, warpins: 1 ---
+			--- END OF BLOCK #34 ---
+
+			if slot0.time_ < slot9 + slot10 then
+			JUMP TO BLOCK #35
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #35 342-353, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot9)/slot10
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #35 ---
+
+			FLOW; TARGET BLOCK #36
+
+
+			--- BLOCK #36 354-358, warpins: 3 ---
+			--- END OF BLOCK #36 ---
+
+			if slot9 + slot10 <= slot0.time_ then
+			JUMP TO BLOCK #37
+			else
+			JUMP TO BLOCK #39
+			end
+
+
+			--- BLOCK #37 359-364, warpins: 1 ---
+			--- END OF BLOCK #37 ---
+
+			if slot0.time_ < slot9 + slot10 + slot0 then
+			JUMP TO BLOCK #38
+			else
+			JUMP TO BLOCK #39
+			end
+
+
+			--- BLOCK #38 365-378, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #38 ---
+
+			FLOW; TARGET BLOCK #39
+
+
+			--- BLOCK #39 379-379, warpins: 3 ---
+			return 
+			--- END OF BLOCK #39 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604062 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604062
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604063(slot0.Play1109604063)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3203cva")
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-21, warpins: 3 ---
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 22-26, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 27-32, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action2_1")
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 33-38, warpins: 3 ---
+			slot4 = 0.475
+			--- END OF BLOCK #6 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 39-43, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 44-128, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604062].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 129-150, warpins: 3 ---
+			slot8 = string.split(slot6, ".")
+
+			--- END OF BLOCK #9 ---
+
+			if 4 > #string.split(slot6, "\n")
+
+			 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #11
+			end
+
+
+			--- BLOCK #10 151-154, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if 4 <= #slot8 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 155-155, warpins: 2 ---
+			slot4 = slot4*3
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 156-159, warpins: 2 ---
+			--- END OF BLOCK #12 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 160-164, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 165-176, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot3)/slot4
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 177-181, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 182-187, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 188-201, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 202-202, warpins: 3 ---
+			return 
+			--- END OF BLOCK #18 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604063 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604063
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604064(slot0.Play1109604064)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1103cva")
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-22, warpins: 3 ---
+			slot3 = 0.625
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 23-27, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 28-112, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604063].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 113-134, warpins: 3 ---
+			slot7 = string.split(slot5, ".")
+
+			--- END OF BLOCK #6 ---
+
+			if 4 > #string.split(slot5, "\n")
+
+			 then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 135-138, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if 4 <= #slot7 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 139-139, warpins: 2 ---
+			slot3 = slot3*3
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 140-143, warpins: 2 ---
+			--- END OF BLOCK #9 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 144-148, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 149-160, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot2)/slot3
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 161-165, warpins: 3 ---
+			--- END OF BLOCK #12 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 166-171, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 172-185, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 186-186, warpins: 3 ---
+			return 
+			--- END OF BLOCK #15 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604064 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604064
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604065(slot0.Play1109604065)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1202cva")
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-21, warpins: 3 ---
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 22-26, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 27-32, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action2_2")
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 33-38, warpins: 3 ---
+			slot4 = 0.175
+			--- END OF BLOCK #6 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 39-43, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 44-128, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604064].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 129-150, warpins: 3 ---
+			slot8 = string.split(slot6, ".")
+
+			--- END OF BLOCK #9 ---
+
+			if 4 > #string.split(slot6, "\n")
+
+			 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #11
+			end
+
+
+			--- BLOCK #10 151-154, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if 4 <= #slot8 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 155-155, warpins: 2 ---
+			slot4 = slot4*3
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 156-159, warpins: 2 ---
+			--- END OF BLOCK #12 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 160-164, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 165-176, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot3)/slot4
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 177-181, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 182-187, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 188-201, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 202-202, warpins: 3 ---
+			return 
+			--- END OF BLOCK #18 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604065 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604065
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604066(slot0.Play1109604066)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-92, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 93-97, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 98-103, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface0201cva")
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 104-109, warpins: 3 ---
+			slot6 = 1.125
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 110-114, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 115-185, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604065].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 186-207, warpins: 3 ---
+			slot10 = string.split(slot8, ".")
+
+			--- END OF BLOCK #18 ---
+
+			if 4 > #string.split(slot8, "\n")
+
+			 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 208-211, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if 4 <= #slot10 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 212-212, warpins: 2 ---
+			slot6 = slot6*3
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 213-216, warpins: 2 ---
+			--- END OF BLOCK #21 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 217-221, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 222-233, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot5)/slot6
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 234-238, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 239-244, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 245-258, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 259-259, warpins: 3 ---
+			return 
+			--- END OF BLOCK #27 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604066 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604066
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604067(slot0.Play1109604067)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.95
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604066].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604067 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604067
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604068(slot0.Play1109604068)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2103cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action7_1")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-113, warpins: 3 ---
+			slot6 = slot0.actors_.1148ui_story.transform
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 114-118, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 119-122, warpins: 1 ---
+			slot0.var_.moveOldPos1148ui_story = slot6.localPosition
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 123-127, warpins: 3 ---
+			slot8 = 0.001
+			--- END OF BLOCK #21 ---
+
+			if slot7 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 128-132, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot7 + slot8 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 133-171, warpins: 1 ---
+			slot6.localPosition = Vector3.Lerp(slot0.var_.moveOldPos1148ui_story, slot10, slot9)
+			slot6.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot6.position.x, manager.ui.mainCamera.transform.position - slot6.position.y, manager.ui.mainCamera.transform.position - slot6.position.z)
+			slot6.localEulerAngles.z = 0
+			slot6.localEulerAngles.x = 0
+			slot6.localEulerAngles = slot6.localEulerAngles
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 172-176, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot7 + slot8 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 177-182, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot7 + slot8 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 183-209, warpins: 1 ---
+			slot6.localPosition = Vector3.New(-0.7, -0.8, -6.2)
+			slot6.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot6.position.x, manager.ui.mainCamera.transform.position - slot6.position.y, manager.ui.mainCamera.transform.position - slot6.position.z)
+			slot6.localEulerAngles.z = 0
+			slot6.localEulerAngles.x = 0
+			slot6.localEulerAngles = slot6.localEulerAngles
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 210-217, warpins: 3 ---
+			slot9 = slot0.actors_.1148ui_story
+
+			--- END OF BLOCK #27 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #32
+			end
+
+
+			--- BLOCK #28 218-222, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ <= slot10 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #32
+			end
+
+
+			--- BLOCK #29 223-230, warpins: 1 ---
+			--- END OF BLOCK #29 ---
+
+			slot11 = if slot9.GetComponentInChildren(slot9, typeof(CharacterEffect))
+
+			 then
+			JUMP TO BLOCK #30
+			else
+			JUMP TO BLOCK #31
+			end
+
+
+			--- BLOCK #30 231-237, warpins: 1 ---
+			slot0.var_.alphaOldValue1148ui_story = slot11.ditherAlpha
+			slot0.var_.characterEffect1148ui_story = slot11
+			--- END OF BLOCK #30 ---
+
+			FLOW; TARGET BLOCK #31
+
+
+			--- BLOCK #31 238-241, warpins: 2 ---
+			slot0.var_.alphaOldValue1148ui_story = 0
+			--- END OF BLOCK #31 ---
+
+			FLOW; TARGET BLOCK #32
+
+
+			--- BLOCK #32 242-246, warpins: 3 ---
+			slot11 = 0.0166666666666667
+			--- END OF BLOCK #32 ---
+
+			if slot10 <= slot0.time_ then
+			JUMP TO BLOCK #33
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #33 247-251, warpins: 1 ---
+			--- END OF BLOCK #33 ---
+
+			if slot0.time_ < slot10 + slot11 then
+			JUMP TO BLOCK #34
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #34 252-268, warpins: 1 ---
+			slot13 = Mathf.Lerp(slot0.var_.alphaOldValue1148ui_story, 1, (slot0.time_ - slot10)/slot11)
+			--- END OF BLOCK #34 ---
+
+			slot14 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #35
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #35 269-272, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.ditherAlpha = slot13
+			--- END OF BLOCK #35 ---
+
+			FLOW; TARGET BLOCK #36
+
+
+			--- BLOCK #36 273-277, warpins: 4 ---
+			--- END OF BLOCK #36 ---
+
+			if slot10 + slot11 <= slot0.time_ then
+			JUMP TO BLOCK #37
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #37 278-283, warpins: 1 ---
+			--- END OF BLOCK #37 ---
+
+			if slot0.time_ < slot10 + slot11 + slot0 then
+			JUMP TO BLOCK #38
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #38 284-288, warpins: 1 ---
+			--- END OF BLOCK #38 ---
+
+			slot12 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #39
+			else
+			JUMP TO BLOCK #40
+			end
+
+
+			--- BLOCK #39 289-293, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.ditherAlpha = 1
+			--- END OF BLOCK #39 ---
+
+			FLOW; TARGET BLOCK #40
+
+
+			--- BLOCK #40 294-302, warpins: 4 ---
+			slot12 = slot0.actors_.1096ui_story.transform
+			--- END OF BLOCK #40 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #41
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #41 303-307, warpins: 1 ---
+			--- END OF BLOCK #41 ---
+
+			if slot0.time_ <= slot13 + slot0 then
+			JUMP TO BLOCK #42
+			else
+			JUMP TO BLOCK #43
+			end
+
+
+			--- BLOCK #42 308-311, warpins: 1 ---
+			slot0.var_.moveOldPos1096ui_story = slot12.localPosition
+			--- END OF BLOCK #42 ---
+
+			FLOW; TARGET BLOCK #43
+
+
+			--- BLOCK #43 312-316, warpins: 3 ---
+			slot14 = 0.001
+			--- END OF BLOCK #43 ---
+
+			if slot13 <= slot0.time_ then
+			JUMP TO BLOCK #44
+			else
+			JUMP TO BLOCK #46
+			end
+
+
+			--- BLOCK #44 317-321, warpins: 1 ---
+			--- END OF BLOCK #44 ---
+
+			if slot0.time_ < slot13 + slot14 then
+			JUMP TO BLOCK #45
+			else
+			JUMP TO BLOCK #46
+			end
+
+
+			--- BLOCK #45 322-360, warpins: 1 ---
+			slot12.localPosition = Vector3.Lerp(slot0.var_.moveOldPos1096ui_story, slot16, slot15)
+			slot12.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot12.position.x, manager.ui.mainCamera.transform.position - slot12.position.y, manager.ui.mainCamera.transform.position - slot12.position.z)
+			slot12.localEulerAngles.z = 0
+			slot12.localEulerAngles.x = 0
+			slot12.localEulerAngles = slot12.localEulerAngles
+			--- END OF BLOCK #45 ---
+
+			FLOW; TARGET BLOCK #46
+
+
+			--- BLOCK #46 361-365, warpins: 3 ---
+			--- END OF BLOCK #46 ---
+
+			if slot13 + slot14 <= slot0.time_ then
+			JUMP TO BLOCK #47
+			else
+			JUMP TO BLOCK #49
+			end
+
+
+			--- BLOCK #47 366-371, warpins: 1 ---
+			--- END OF BLOCK #47 ---
+
+			if slot0.time_ < slot13 + slot14 + slot0 then
+			JUMP TO BLOCK #48
+			else
+			JUMP TO BLOCK #49
+			end
+
+
+			--- BLOCK #48 372-398, warpins: 1 ---
+			slot12.localPosition = Vector3.New(0.7, -1.13, -5.6)
+			slot12.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot12.position.x, manager.ui.mainCamera.transform.position - slot12.position.y, manager.ui.mainCamera.transform.position - slot12.position.z)
+			slot12.localEulerAngles.z = 0
+			slot12.localEulerAngles.x = 0
+			slot12.localEulerAngles = slot12.localEulerAngles
+			--- END OF BLOCK #48 ---
+
+			FLOW; TARGET BLOCK #49
+
+
+			--- BLOCK #49 399-404, warpins: 3 ---
+			slot16 = 0.425
+			--- END OF BLOCK #49 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #50
+			else
+			JUMP TO BLOCK #52
+			end
+
+
+			--- BLOCK #50 405-409, warpins: 1 ---
+			--- END OF BLOCK #50 ---
+
+			if slot0.time_ <= slot15 + slot0 then
+			JUMP TO BLOCK #51
+			else
+			JUMP TO BLOCK #52
+			end
+
+
+			--- BLOCK #51 410-494, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604067].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #51 ---
+
+			FLOW; TARGET BLOCK #52
+
+
+			--- BLOCK #52 495-516, warpins: 3 ---
+			slot20 = string.split(slot18, ".")
+
+			--- END OF BLOCK #52 ---
+
+			if 4 > #string.split(slot18, "\n")
+
+			 then
+			JUMP TO BLOCK #53
+			else
+			JUMP TO BLOCK #54
+			end
+
+
+			--- BLOCK #53 517-520, warpins: 1 ---
+			--- END OF BLOCK #53 ---
+
+			if 4 <= #slot20 then
+			JUMP TO BLOCK #54
+			else
+			JUMP TO BLOCK #55
+			end
+
+
+			--- BLOCK #54 521-521, warpins: 2 ---
+			slot16 = slot16*3
+			--- END OF BLOCK #54 ---
+
+			FLOW; TARGET BLOCK #55
+
+
+			--- BLOCK #55 522-525, warpins: 2 ---
+			--- END OF BLOCK #55 ---
+
+			if slot15 <= slot0.time_ then
+			JUMP TO BLOCK #56
+			else
+			JUMP TO BLOCK #58
+			end
+
+
+			--- BLOCK #56 526-530, warpins: 1 ---
+			--- END OF BLOCK #56 ---
+
+			if slot0.time_ < slot15 + slot16 then
+			JUMP TO BLOCK #57
+			else
+			JUMP TO BLOCK #58
+			end
+
+
+			--- BLOCK #57 531-542, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot15)/slot16
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #57 ---
+
+			FLOW; TARGET BLOCK #58
+
+
+			--- BLOCK #58 543-547, warpins: 3 ---
+			--- END OF BLOCK #58 ---
+
+			if slot15 + slot16 <= slot0.time_ then
+			JUMP TO BLOCK #59
+			else
+			JUMP TO BLOCK #61
+			end
+
+
+			--- BLOCK #59 548-553, warpins: 1 ---
+			--- END OF BLOCK #59 ---
+
+			if slot0.time_ < slot15 + slot16 + slot0 then
+			JUMP TO BLOCK #60
+			else
+			JUMP TO BLOCK #61
+			end
+
+
+			--- BLOCK #60 554-567, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #60 ---
+
+			FLOW; TARGET BLOCK #61
+
+
+			--- BLOCK #61 568-568, warpins: 3 ---
+			return 
+			--- END OF BLOCK #61 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604068 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604068
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604069(slot0.Play1109604069)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-80, warpins: 4 ---
+			slot4 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #13 81-85, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #14 86-90, warpins: 1 ---
+			--- END OF BLOCK #14 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #15
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #15 91-99, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot4.GetComponentInChildren(slot4, typeof(CharacterEffect))
+			--- END OF BLOCK #15 ---
+
+			FLOW; TARGET BLOCK #16
+
+
+			--- BLOCK #16 100-104, warpins: 4 ---
+			slot6 = 0.034
+			--- END OF BLOCK #16 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #17 105-109, warpins: 1 ---
+			--- END OF BLOCK #17 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #18
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #18 110-118, warpins: 1 ---
+			slot7 = (slot0.time_ - slot5)/slot6
+			--- END OF BLOCK #18 ---
+
+			slot8 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 119-133, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot7)
+			--- END OF BLOCK #19 ---
+
+			FLOW; TARGET BLOCK #20
+
+
+			--- BLOCK #20 134-138, warpins: 4 ---
+			--- END OF BLOCK #20 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #21
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #21 139-144, warpins: 1 ---
+			--- END OF BLOCK #21 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 145-149, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			slot7 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 150-159, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = 0.5
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 160-164, warpins: 4 ---
+			--- END OF BLOCK #24 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 165-169, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 170-175, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface0102cva")
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 176-180, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 181-185, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ <= slot8 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 186-191, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action3_1")
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 192-196, warpins: 3 ---
+			--- END OF BLOCK #30 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #31 197-201, warpins: 1 ---
+			--- END OF BLOCK #31 ---
+
+			if slot0.time_ <= slot9 + slot0 then
+			JUMP TO BLOCK #32
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #32 202-207, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action7_2")
+
+			--- END OF BLOCK #32 ---
+
+			FLOW; TARGET BLOCK #33
+
+
+			--- BLOCK #33 208-213, warpins: 3 ---
+			slot11 = 0.075
+			--- END OF BLOCK #33 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #34
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #34 214-218, warpins: 1 ---
+			--- END OF BLOCK #34 ---
+
+			if slot0.time_ <= slot10 + slot0 then
+			JUMP TO BLOCK #35
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #35 219-303, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604068].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #35 ---
+
+			FLOW; TARGET BLOCK #36
+
+
+			--- BLOCK #36 304-325, warpins: 3 ---
+			slot15 = string.split(slot13, ".")
+
+			--- END OF BLOCK #36 ---
+
+			if 4 > #string.split(slot13, "\n")
+
+			 then
+			JUMP TO BLOCK #37
+			else
+			JUMP TO BLOCK #38
+			end
+
+
+			--- BLOCK #37 326-329, warpins: 1 ---
+			--- END OF BLOCK #37 ---
+
+			if 4 <= #slot15 then
+			JUMP TO BLOCK #38
+			else
+			JUMP TO BLOCK #39
+			end
+
+
+			--- BLOCK #38 330-330, warpins: 2 ---
+			slot11 = slot11*3
+			--- END OF BLOCK #38 ---
+
+			FLOW; TARGET BLOCK #39
+
+
+			--- BLOCK #39 331-334, warpins: 2 ---
+			--- END OF BLOCK #39 ---
+
+			if slot10 <= slot0.time_ then
+			JUMP TO BLOCK #40
+			else
+			JUMP TO BLOCK #42
+			end
+
+
+			--- BLOCK #40 335-339, warpins: 1 ---
+			--- END OF BLOCK #40 ---
+
+			if slot0.time_ < slot10 + slot11 then
+			JUMP TO BLOCK #41
+			else
+			JUMP TO BLOCK #42
+			end
+
+
+			--- BLOCK #41 340-351, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot10)/slot11
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #41 ---
+
+			FLOW; TARGET BLOCK #42
+
+
+			--- BLOCK #42 352-356, warpins: 3 ---
+			--- END OF BLOCK #42 ---
+
+			if slot10 + slot11 <= slot0.time_ then
+			JUMP TO BLOCK #43
+			else
+			JUMP TO BLOCK #45
+			end
+
+
+			--- BLOCK #43 357-362, warpins: 1 ---
+			--- END OF BLOCK #43 ---
+
+			if slot0.time_ < slot10 + slot11 + slot0 then
+			JUMP TO BLOCK #44
+			else
+			JUMP TO BLOCK #45
+			end
+
+
+			--- BLOCK #44 363-376, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #44 ---
+
+			FLOW; TARGET BLOCK #45
+
+
+			--- BLOCK #45 377-377, warpins: 3 ---
+			return 
+			--- END OF BLOCK #45 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604069 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604069
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604070(slot0.Play1109604070)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1203cva")
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-22, warpins: 3 ---
+			slot3 = 0.95
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 23-27, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 28-112, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604069].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 113-134, warpins: 3 ---
+			slot7 = string.split(slot5, ".")
+
+			--- END OF BLOCK #6 ---
+
+			if 4 > #string.split(slot5, "\n")
+
+			 then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 135-138, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if 4 <= #slot7 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 139-139, warpins: 2 ---
+			slot3 = slot3*3
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 140-143, warpins: 2 ---
+			--- END OF BLOCK #9 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 144-148, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 149-160, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot2)/slot3
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 161-165, warpins: 3 ---
+			--- END OF BLOCK #12 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 166-171, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 172-185, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 186-186, warpins: 3 ---
+			return 
+			--- END OF BLOCK #15 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604070 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604070
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604071(slot0.Play1109604071)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-92, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 93-97, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 98-103, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface0101cva")
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 104-109, warpins: 3 ---
+			slot6 = 0.475
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 110-114, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 115-199, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604070].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 200-221, warpins: 3 ---
+			slot10 = string.split(slot8, ".")
+
+			--- END OF BLOCK #18 ---
+
+			if 4 > #string.split(slot8, "\n")
+
+			 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 222-225, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if 4 <= #slot10 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 226-226, warpins: 2 ---
+			slot6 = slot6*3
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 227-230, warpins: 2 ---
+			--- END OF BLOCK #21 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 231-235, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 236-247, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot5)/slot6
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 248-252, warpins: 3 ---
+			--- END OF BLOCK #24 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 253-258, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 259-272, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 273-273, warpins: 3 ---
+			return 
+			--- END OF BLOCK #27 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604071 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604071
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604072(slot0.Play1109604072)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1102cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action3_2")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.225
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604071].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604072 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604072
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604073(slot0.Play1109604073)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1102cva")
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-21, warpins: 3 ---
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 22-26, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 27-32, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action6_1")
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 33-38, warpins: 3 ---
+			slot4 = 0.575
+			--- END OF BLOCK #6 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 39-43, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 44-128, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604072].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 129-150, warpins: 3 ---
+			slot8 = string.split(slot6, ".")
+
+			--- END OF BLOCK #9 ---
+
+			if 4 > #string.split(slot6, "\n")
+
+			 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #11
+			end
+
+
+			--- BLOCK #10 151-154, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if 4 <= #slot8 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 155-155, warpins: 2 ---
+			slot4 = slot4*3
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 156-159, warpins: 2 ---
+			--- END OF BLOCK #12 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 160-164, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 165-176, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot3)/slot4
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 177-181, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 182-187, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 188-201, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 202-202, warpins: 3 ---
+			return 
+			--- END OF BLOCK #18 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604073 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604073
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604074(slot0.Play1109604074)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-5, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 6-10, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 11-16, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1203cva")
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 17-22, warpins: 3 ---
+			slot3 = 0.375
+			--- END OF BLOCK #3 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #4 23-27, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 28-112, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604073].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 113-134, warpins: 3 ---
+			slot7 = string.split(slot5, ".")
+
+			--- END OF BLOCK #6 ---
+
+			if 4 > #string.split(slot5, "\n")
+
+			 then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 135-138, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if 4 <= #slot7 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 139-139, warpins: 2 ---
+			slot3 = slot3*3
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 140-143, warpins: 2 ---
+			--- END OF BLOCK #9 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 144-148, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 149-160, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot2)/slot3
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 161-165, warpins: 3 ---
+			--- END OF BLOCK #12 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 166-171, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 172-185, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 186-186, warpins: 3 ---
+			return 
+			--- END OF BLOCK #15 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604074 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604074
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604075(slot0.Play1109604075)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-92, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 93-97, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 98-103, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action6_2")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 104-108, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 109-113, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 114-119, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2101cva")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 120-125, warpins: 3 ---
+			slot7 = 0.8
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 126-130, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 131-201, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604074].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 202-223, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 224-227, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 228-228, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 229-232, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 233-237, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 238-249, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 250-254, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 255-260, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 261-274, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 275-275, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604075 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604075
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604076(slot0.Play1109604076)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1203cva")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action2_1")
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-109, warpins: 3 ---
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 110-114, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 115-120, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface3201cva")
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 121-126, warpins: 3 ---
+			slot8 = 1.525
+			--- END OF BLOCK #21 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 127-131, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 132-216, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604075].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 217-238, warpins: 3 ---
+			slot12 = string.split(slot10, ".")
+
+			--- END OF BLOCK #24 ---
+
+			if 4 > #string.split(slot10, "\n")
+
+			 then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #25 239-242, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if 4 <= #slot12 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 243-243, warpins: 2 ---
+			slot8 = slot8*3
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 244-247, warpins: 2 ---
+			--- END OF BLOCK #27 ---
+
+			if slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 248-252, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot7 + slot8 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 253-264, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot7)/slot8
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 265-269, warpins: 3 ---
+			--- END OF BLOCK #30 ---
+
+			if slot7 + slot8 <= slot0.time_ then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #31 270-275, warpins: 1 ---
+			--- END OF BLOCK #31 ---
+
+			if slot0.time_ < slot7 + slot8 + slot0 then
+			JUMP TO BLOCK #32
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #32 276-289, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #32 ---
+
+			FLOW; TARGET BLOCK #33
+
+
+			--- BLOCK #33 290-290, warpins: 3 ---
+			return 
+			--- END OF BLOCK #33 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604076 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604076
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604077(slot0.Play1109604077)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-95, warpins: 4 ---
+			slot4 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #13 96-100, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #14 101-105, warpins: 1 ---
+			--- END OF BLOCK #14 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #15
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #15 106-114, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot4.GetComponentInChildren(slot4, typeof(CharacterEffect))
+			--- END OF BLOCK #15 ---
+
+			FLOW; TARGET BLOCK #16
+
+
+			--- BLOCK #16 115-119, warpins: 4 ---
+			slot6 = 0.034
+			--- END OF BLOCK #16 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #17 120-124, warpins: 1 ---
+			--- END OF BLOCK #17 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #18
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #18 125-133, warpins: 1 ---
+			slot7 = (slot0.time_ - slot5)/slot6
+			--- END OF BLOCK #18 ---
+
+			slot8 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 134-138, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #19 ---
+
+			FLOW; TARGET BLOCK #20
+
+
+			--- BLOCK #20 139-143, warpins: 4 ---
+			--- END OF BLOCK #20 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #21
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #21 144-149, warpins: 1 ---
+			--- END OF BLOCK #21 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 150-154, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			slot7 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 155-159, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 160-164, warpins: 4 ---
+			--- END OF BLOCK #24 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 165-169, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 170-175, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2203cva")
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 176-180, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 181-185, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ <= slot8 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 186-191, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action2_2")
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 192-197, warpins: 3 ---
+			slot10 = 0.625
+			--- END OF BLOCK #30 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #31 198-202, warpins: 1 ---
+			--- END OF BLOCK #31 ---
+
+			if slot0.time_ <= slot9 + slot0 then
+			JUMP TO BLOCK #32
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #32 203-287, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604076].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #32 ---
+
+			FLOW; TARGET BLOCK #33
+
+
+			--- BLOCK #33 288-309, warpins: 3 ---
+			slot14 = string.split(slot12, ".")
+
+			--- END OF BLOCK #33 ---
+
+			if 4 > #string.split(slot12, "\n")
+
+			 then
+			JUMP TO BLOCK #34
+			else
+			JUMP TO BLOCK #35
+			end
+
+
+			--- BLOCK #34 310-313, warpins: 1 ---
+			--- END OF BLOCK #34 ---
+
+			if 4 <= #slot14 then
+			JUMP TO BLOCK #35
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #35 314-314, warpins: 2 ---
+			slot10 = slot10*3
+			--- END OF BLOCK #35 ---
+
+			FLOW; TARGET BLOCK #36
+
+
+			--- BLOCK #36 315-318, warpins: 2 ---
+			--- END OF BLOCK #36 ---
+
+			if slot9 <= slot0.time_ then
+			JUMP TO BLOCK #37
+			else
+			JUMP TO BLOCK #39
+			end
+
+
+			--- BLOCK #37 319-323, warpins: 1 ---
+			--- END OF BLOCK #37 ---
+
+			if slot0.time_ < slot9 + slot10 then
+			JUMP TO BLOCK #38
+			else
+			JUMP TO BLOCK #39
+			end
+
+
+			--- BLOCK #38 324-335, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot9)/slot10
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #38 ---
+
+			FLOW; TARGET BLOCK #39
+
+
+			--- BLOCK #39 336-340, warpins: 3 ---
+			--- END OF BLOCK #39 ---
+
+			if slot9 + slot10 <= slot0.time_ then
+			JUMP TO BLOCK #40
+			else
+			JUMP TO BLOCK #42
+			end
+
+
+			--- BLOCK #40 341-346, warpins: 1 ---
+			--- END OF BLOCK #40 ---
+
+			if slot0.time_ < slot9 + slot10 + slot0 then
+			JUMP TO BLOCK #41
+			else
+			JUMP TO BLOCK #42
+			end
+
+
+			--- BLOCK #41 347-360, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #41 ---
+
+			FLOW; TARGET BLOCK #42
+
+
+			--- BLOCK #42 361-361, warpins: 3 ---
+			return 
+			--- END OF BLOCK #42 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604077 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604077
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604078(slot0.Play1109604078)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = true
+			slot0.var_.characterEffect1148ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-93, warpins: 4 ---
+			slot5 = 1.075
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 94-98, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 99-183, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604077].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 184-205, warpins: 3 ---
+			slot9 = string.split(slot7, ".")
+
+			--- END OF BLOCK #15 ---
+
+			if 4 > #string.split(slot7, "\n")
+
+			 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 206-209, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if 4 <= #slot9 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 210-210, warpins: 2 ---
+			slot5 = slot5*3
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 211-214, warpins: 2 ---
+			--- END OF BLOCK #18 ---
+
+			if slot4 <= slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 215-219, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ < slot4 + slot5 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 220-231, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot4)/slot5
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 232-236, warpins: 3 ---
+			--- END OF BLOCK #21 ---
+
+			if slot4 + slot5 <= slot0.time_ then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 237-242, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if slot0.time_ < slot4 + slot5 + slot0 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 243-256, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 257-257, warpins: 3 ---
+			return 
+			--- END OF BLOCK #24 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604078 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604078
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604079(slot0.Play1109604079)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.95
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[7].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604078].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604079 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604079
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604080(slot0.Play1109604080)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-51, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 52-56, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 57-62, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 63-67, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 68-72, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = false
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 73-77, warpins: 4 ---
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #13 78-82, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot4 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #15
+			end
+
+
+			--- BLOCK #14 83-88, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/1096/1096action/1096action2_1")
+			--- END OF BLOCK #14 ---
+
+			FLOW; TARGET BLOCK #15
+
+
+			--- BLOCK #15 89-93, warpins: 3 ---
+			--- END OF BLOCK #15 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #16 94-98, warpins: 1 ---
+			--- END OF BLOCK #16 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #18
+			end
+
+
+			--- BLOCK #17 99-104, warpins: 1 ---
+			slot0:PlayTimeline("1096ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface1102cva")
+
+			--- END OF BLOCK #17 ---
+
+			FLOW; TARGET BLOCK #18
+
+
+			--- BLOCK #18 105-110, warpins: 3 ---
+			slot7 = 0.4
+			--- END OF BLOCK #18 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #19 111-115, warpins: 1 ---
+			--- END OF BLOCK #19 ---
+
+			if slot0.time_ <= slot6 + slot0 then
+			JUMP TO BLOCK #20
+			else
+			JUMP TO BLOCK #21
+			end
+
+
+			--- BLOCK #20 116-200, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[169].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604079].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #20 ---
+
+			FLOW; TARGET BLOCK #21
+
+
+			--- BLOCK #21 201-222, warpins: 3 ---
+			slot11 = string.split(slot9, ".")
+
+			--- END OF BLOCK #21 ---
+
+			if 4 > #string.split(slot9, "\n")
+
+			 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 223-226, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			if 4 <= #slot11 then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 227-227, warpins: 2 ---
+			slot7 = slot7*3
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 228-231, warpins: 2 ---
+			--- END OF BLOCK #24 ---
+
+			if slot6 <= slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 232-236, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ < slot6 + slot7 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 237-248, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot6)/slot7
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 249-253, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if slot6 + slot7 <= slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 254-259, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ < slot6 + slot7 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 260-273, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 274-274, warpins: 3 ---
+			return 
+			--- END OF BLOCK #30 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604080 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604080
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604081(slot0.Play1109604081)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-8, warpins: 1 ---
+			slot1 = slot0.actors_.1096ui_story
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #1 9-13, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #2 14-18, warpins: 1 ---
+			--- END OF BLOCK #2 ---
+
+			if slot0.var_.characterEffect1096ui_story == nil then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #4
+			end
+
+
+			--- BLOCK #3 19-27, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story = slot1.GetComponentInChildren(slot1, typeof(CharacterEffect))
+			--- END OF BLOCK #3 ---
+
+			FLOW; TARGET BLOCK #4
+
+
+			--- BLOCK #4 28-32, warpins: 4 ---
+			slot3 = 0.034
+			--- END OF BLOCK #4 ---
+
+			if slot2 <= slot0.time_ then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #5 33-37, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			if slot0.time_ < slot2 + slot3 then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #6 38-46, warpins: 1 ---
+			slot4 = (slot0.time_ - slot2)/slot3
+			--- END OF BLOCK #6 ---
+
+			slot5 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 47-61, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = Mathf.Lerp(0, 0.5, slot4)
+			--- END OF BLOCK #7 ---
+
+			FLOW; TARGET BLOCK #8
+
+
+			--- BLOCK #8 62-66, warpins: 4 ---
+			--- END OF BLOCK #8 ---
+
+			if slot2 + slot3 <= slot0.time_ then
+			JUMP TO BLOCK #9
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #9 67-72, warpins: 1 ---
+			--- END OF BLOCK #9 ---
+
+			if slot0.time_ < slot2 + slot3 + slot0 then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 73-77, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			slot4 = if slot0.var_.characterEffect1096ui_story then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 78-87, warpins: 1 ---
+			slot0.var_.characterEffect1096ui_story.fillFlat = true
+			slot0.var_.characterEffect1096ui_story.fillRatio = 0.5
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 88-95, warpins: 4 ---
+			slot4 = slot0.actors_.1148ui_story
+			--- END OF BLOCK #12 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #13
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #13 96-100, warpins: 1 ---
+			--- END OF BLOCK #13 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #14
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #14 101-105, warpins: 1 ---
+			--- END OF BLOCK #14 ---
+
+			if slot0.var_.characterEffect1148ui_story == nil then
+			JUMP TO BLOCK #15
+			else
+			JUMP TO BLOCK #16
+			end
+
+
+			--- BLOCK #15 106-114, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story = slot4.GetComponentInChildren(slot4, typeof(CharacterEffect))
+			--- END OF BLOCK #15 ---
+
+			FLOW; TARGET BLOCK #16
+
+
+			--- BLOCK #16 115-119, warpins: 4 ---
+			slot6 = 0.034
+			--- END OF BLOCK #16 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #17
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #17 120-124, warpins: 1 ---
+			--- END OF BLOCK #17 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #18
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #18 125-133, warpins: 1 ---
+			slot7 = (slot0.time_ - slot5)/slot6
+			--- END OF BLOCK #18 ---
+
+			slot8 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 134-138, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+			--- END OF BLOCK #19 ---
+
+			FLOW; TARGET BLOCK #20
+
+
+			--- BLOCK #20 139-143, warpins: 4 ---
+			--- END OF BLOCK #20 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #21
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #21 144-149, warpins: 1 ---
+			--- END OF BLOCK #21 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #22 150-154, warpins: 1 ---
+			--- END OF BLOCK #22 ---
+
+			slot7 = if slot0.var_.characterEffect1148ui_story then
+			JUMP TO BLOCK #23
+			else
+			JUMP TO BLOCK #24
+			end
+
+
+			--- BLOCK #23 155-159, warpins: 1 ---
+			slot0.var_.characterEffect1148ui_story.fillFlat = false
+
+			--- END OF BLOCK #23 ---
+
+			FLOW; TARGET BLOCK #24
+
+
+			--- BLOCK #24 160-164, warpins: 4 ---
+			--- END OF BLOCK #24 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #25 165-169, warpins: 1 ---
+			--- END OF BLOCK #25 ---
+
+			if slot0.time_ <= slot7 + slot0 then
+			JUMP TO BLOCK #26
+			else
+			JUMP TO BLOCK #27
+			end
+
+
+			--- BLOCK #26 170-175, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/public_expression/public_lipsync/publicface2103cva")
+			--- END OF BLOCK #26 ---
+
+			FLOW; TARGET BLOCK #27
+
+
+			--- BLOCK #27 176-180, warpins: 3 ---
+			--- END OF BLOCK #27 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #28 181-185, warpins: 1 ---
+			--- END OF BLOCK #28 ---
+
+			if slot0.time_ <= slot8 + slot0 then
+			JUMP TO BLOCK #29
+			else
+			JUMP TO BLOCK #30
+			end
+
+
+			--- BLOCK #29 186-191, warpins: 1 ---
+			slot0:PlayTimeline("1148ui_story", "StoryTimeline/CharAction/1148/1148action/1148action2_1")
+
+			--- END OF BLOCK #29 ---
+
+			FLOW; TARGET BLOCK #30
+
+
+			--- BLOCK #30 192-197, warpins: 3 ---
+			slot10 = 0.425
+			--- END OF BLOCK #30 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #31 198-202, warpins: 1 ---
+			--- END OF BLOCK #31 ---
+
+			if slot0.time_ <= slot9 + slot0 then
+			JUMP TO BLOCK #32
+			else
+			JUMP TO BLOCK #33
+			end
+
+
+			--- BLOCK #32 203-287, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604080].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #32 ---
+
+			FLOW; TARGET BLOCK #33
+
+
+			--- BLOCK #33 288-309, warpins: 3 ---
+			slot14 = string.split(slot12, ".")
+
+			--- END OF BLOCK #33 ---
+
+			if 4 > #string.split(slot12, "\n")
+
+			 then
+			JUMP TO BLOCK #34
+			else
+			JUMP TO BLOCK #35
+			end
+
+
+			--- BLOCK #34 310-313, warpins: 1 ---
+			--- END OF BLOCK #34 ---
+
+			if 4 <= #slot14 then
+			JUMP TO BLOCK #35
+			else
+			JUMP TO BLOCK #36
+			end
+
+
+			--- BLOCK #35 314-314, warpins: 2 ---
+			slot10 = slot10*3
+			--- END OF BLOCK #35 ---
+
+			FLOW; TARGET BLOCK #36
+
+
+			--- BLOCK #36 315-318, warpins: 2 ---
+			--- END OF BLOCK #36 ---
+
+			if slot9 <= slot0.time_ then
+			JUMP TO BLOCK #37
+			else
+			JUMP TO BLOCK #39
+			end
+
+
+			--- BLOCK #37 319-323, warpins: 1 ---
+			--- END OF BLOCK #37 ---
+
+			if slot0.time_ < slot9 + slot10 then
+			JUMP TO BLOCK #38
+			else
+			JUMP TO BLOCK #39
+			end
+
+
+			--- BLOCK #38 324-335, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot9)/slot10
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #38 ---
+
+			FLOW; TARGET BLOCK #39
+
+
+			--- BLOCK #39 336-340, warpins: 3 ---
+			--- END OF BLOCK #39 ---
+
+			if slot9 + slot10 <= slot0.time_ then
+			JUMP TO BLOCK #40
+			else
+			JUMP TO BLOCK #42
+			end
+
+
+			--- BLOCK #40 341-346, warpins: 1 ---
+			--- END OF BLOCK #40 ---
+
+			if slot0.time_ < slot9 + slot10 + slot0 then
+			JUMP TO BLOCK #41
+			else
+			JUMP TO BLOCK #42
+			end
+
+
+			--- BLOCK #41 347-360, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #41 ---
+
+			FLOW; TARGET BLOCK #42
+
+
+			--- BLOCK #42 361-361, warpins: 3 ---
+			return 
+			--- END OF BLOCK #42 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604081 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604081
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604082(slot0.Play1109604082)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.35
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-96, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, true)
+
+			slot0.leftNameTxt_.text = slot0:FormatText(StoryNameCfg[8].name)
+
+			UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(slot0.leftNameTxt_.transform)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_black")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0.leftNameTxt_.text)
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604081].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 97-118, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 119-122, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 123-123, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 124-127, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 128-132, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 133-144, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 145-149, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 150-155, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 156-169, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 170-170, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604082 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604082
+		slot1.duration_ = 7
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604083(slot0.Play1109604083)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0.bgs_.B13a == nil then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 7-38, warpins: 1 ---
+			slot2 = Object.Instantiate(slot0.paintGo_)
+			slot2.GetComponent(slot2, "SpriteRenderer").sprite = getSpriteWithoutAtlas("Textures/Story/Background/" .. slot1)
+			slot2.name = slot1
+			slot2.transform.parent = slot0.stage_.transform
+			slot2.transform.localPosition = Vector3.New(0, 100, 0)
+			slot0.bgs_[slot1] = slot2
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 39-43, warpins: 2 ---
+			--- END OF BLOCK #2 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #3
+			else
+			JUMP TO BLOCK #14
+			end
+
+
+			--- BLOCK #3 44-48, warpins: 1 ---
+			--- END OF BLOCK #3 ---
+
+			if slot0.time_ <= slot2 + slot0 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #14
+			end
+
+
+			--- BLOCK #4 49-84, warpins: 1 ---
+			slot0.bgs_.B13a.transform.localPosition = Vector3.New(0, 0, 10) + Vector3.New(manager.ui.mainCamera.transform.localPosition.x, manager.ui.mainCamera.transform.localPosition.y, 0)
+			slot0.bgs_.B13a.transform.localEulerAngles = Vector3(0, 0, 0)
+
+			--- END OF BLOCK #4 ---
+
+			slot6 = if slot0.bgs_.B13a:GetComponent("SpriteRenderer")
+			 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #5 85-87, warpins: 1 ---
+			--- END OF BLOCK #5 ---
+
+			slot7 = if slot6.sprite then
+			JUMP TO BLOCK #6
+			else
+			JUMP TO BLOCK #10
+			end
+
+
+			--- BLOCK #6 88-118, warpins: 1 ---
+			--- END OF BLOCK #6 ---
+
+			if (slot5.transform.localPosition - slot3.z*2*Mathf.Tan(manager.ui.mainCameraCom_.fieldOfView*0.5*Mathf.Deg2Rad)
+			)/slot6.sprite.bounds.size.y < (slot5.transform.localPosition - slot3.z*2*Mathf.Tan(manager.ui.mainCameraCom_.fieldOfView*0.5*Mathf.Deg2Rad)
+
+			*manager.ui.mainCameraCom_.aspect)/slot6.sprite.bounds.size.x then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #8
+			end
+
+
+			--- BLOCK #7 119-120, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			slot16 = if not slot14 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 121-121, warpins: 2 ---
+			slot16 = slot15
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 122-129, warpins: 2 ---
+			slot5.transform.localScale = Vector3.New(slot16, slot16, 0)
+
+			--- END OF BLOCK #9 ---
+
+			FLOW; TARGET BLOCK #10
+
+
+			--- BLOCK #10 130-134, warpins: 3 ---
+			--- END OF BLOCK #10 ---
+
+			for slot10, slot11 in pairs(slot0.bgs_)
+
+
+			LOOP BLOCK #11
+			GO OUT TO BLOCK #14
+
+
+			--- BLOCK #11 135-136, warpins: 1 ---
+			--- END OF BLOCK #11 ---
+
+			if slot10 ~= "B13a" then
+			JUMP TO BLOCK #12
+			else
+			JUMP TO BLOCK #13
+			end
+
+
+			--- BLOCK #12 137-144, warpins: 1 ---
+			slot11.transform.localPosition = Vector3.New(0, 100, 0)
+			--- END OF BLOCK #12 ---
+
+			FLOW; TARGET BLOCK #13
+
+
+			--- BLOCK #13 145-146, warpins: 3 ---
+			--- END OF BLOCK #13 ---
+
+			UNCONDITIONAL JUMP; TARGET BLOCK #10
+
+
+			--- BLOCK #14 147-151, warpins: 3 ---
+			--- END OF BLOCK #14 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #15
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #15 152-156, warpins: 1 ---
+			--- END OF BLOCK #15 ---
+
+			if slot0.time_ <= slot3 + slot0 then
+			JUMP TO BLOCK #16
+			else
+			JUMP TO BLOCK #17
+			end
+
+
+			--- BLOCK #16 157-169, warpins: 1 ---
+			slot0.mask_.enabled = true
+			slot0.mask_.raycastTarget = true
+
+			slot0:SetGaussion(false)
+
+			--- END OF BLOCK #16 ---
+
+			FLOW; TARGET BLOCK #17
+
+
+			--- BLOCK #17 170-174, warpins: 3 ---
+			slot4 = 2
+			--- END OF BLOCK #17 ---
+
+			if slot3 <= slot0.time_ then
+			JUMP TO BLOCK #18
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #18 175-179, warpins: 1 ---
+			--- END OF BLOCK #18 ---
+
+			if slot0.time_ < slot3 + slot4 then
+			JUMP TO BLOCK #19
+			else
+			JUMP TO BLOCK #20
+			end
+
+
+			--- BLOCK #19 180-199, warpins: 1 ---
+			Color.New(0, 0, 0).a = Mathf.Lerp(1, 0, (slot0.time_ - slot3)/slot4)
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #19 ---
+
+			FLOW; TARGET BLOCK #20
+
+
+			--- BLOCK #20 200-204, warpins: 3 ---
+			--- END OF BLOCK #20 ---
+
+			if slot3 + slot4 <= slot0.time_ then
+			JUMP TO BLOCK #21
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #21 205-210, warpins: 1 ---
+			--- END OF BLOCK #21 ---
+
+			if slot0.time_ < slot3 + slot4 + slot0 then
+			JUMP TO BLOCK #22
+			else
+			JUMP TO BLOCK #23
+			end
+
+
+			--- BLOCK #22 211-225, warpins: 1 ---
+			slot0.mask_.enabled = false
+			Color.New(0, 0, 0).a = 0
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #22 ---
+
+			FLOW; TARGET BLOCK #23
+
+
+			--- BLOCK #23 226-230, warpins: 3 ---
+			--- END OF BLOCK #23 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #24
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #24 231-235, warpins: 1 ---
+			--- END OF BLOCK #24 ---
+
+			if slot0.time_ <= slot5 + slot0 then
+			JUMP TO BLOCK #25
+			else
+			JUMP TO BLOCK #26
+			end
+
+
+			--- BLOCK #25 236-248, warpins: 1 ---
+			slot0.mask_.enabled = true
+			slot0.mask_.raycastTarget = true
+
+			slot0:SetGaussion(false)
+
+			--- END OF BLOCK #25 ---
+
+			FLOW; TARGET BLOCK #26
+
+
+			--- BLOCK #26 249-253, warpins: 3 ---
+			slot6 = 2
+			--- END OF BLOCK #26 ---
+
+			if slot5 <= slot0.time_ then
+			JUMP TO BLOCK #27
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #27 254-258, warpins: 1 ---
+			--- END OF BLOCK #27 ---
+
+			if slot0.time_ < slot5 + slot6 then
+			JUMP TO BLOCK #28
+			else
+			JUMP TO BLOCK #29
+			end
+
+
+			--- BLOCK #28 259-278, warpins: 1 ---
+			Color.New(0, 0, 0).a = Mathf.Lerp(0, 1, (slot0.time_ - slot5)/slot6)
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #28 ---
+
+			FLOW; TARGET BLOCK #29
+
+
+			--- BLOCK #29 279-283, warpins: 3 ---
+			--- END OF BLOCK #29 ---
+
+			if slot5 + slot6 <= slot0.time_ then
+			JUMP TO BLOCK #30
+			else
+			JUMP TO BLOCK #32
+			end
+
+
+			--- BLOCK #30 284-289, warpins: 1 ---
+			--- END OF BLOCK #30 ---
+
+			if slot0.time_ < slot5 + slot6 + slot0 then
+			JUMP TO BLOCK #31
+			else
+			JUMP TO BLOCK #32
+			end
+
+
+			--- BLOCK #31 290-300, warpins: 1 ---
+			Color.New(0, 0, 0).a = 1
+			slot0.mask_.color = Color.New(0, 0, 0)
+			--- END OF BLOCK #31 ---
+
+			FLOW; TARGET BLOCK #32
+
+
+			--- BLOCK #32 301-309, warpins: 3 ---
+			slot7 = slot0.actors_.1148ui_story.transform
+			--- END OF BLOCK #32 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #33
+			else
+			JUMP TO BLOCK #35
+			end
+
+
+			--- BLOCK #33 310-314, warpins: 1 ---
+			--- END OF BLOCK #33 ---
+
+			if slot0.time_ <= slot8 + slot0 then
+			JUMP TO BLOCK #34
+			else
+			JUMP TO BLOCK #35
+			end
+
+
+			--- BLOCK #34 315-318, warpins: 1 ---
+			slot0.var_.moveOldPos1148ui_story = slot7.localPosition
+			--- END OF BLOCK #34 ---
+
+			FLOW; TARGET BLOCK #35
+
+
+			--- BLOCK #35 319-323, warpins: 3 ---
+			slot9 = 0.001
+			--- END OF BLOCK #35 ---
+
+			if slot8 <= slot0.time_ then
+			JUMP TO BLOCK #36
+			else
+			JUMP TO BLOCK #38
+			end
+
+
+			--- BLOCK #36 324-328, warpins: 1 ---
+			--- END OF BLOCK #36 ---
+
+			if slot0.time_ < slot8 + slot9 then
+			JUMP TO BLOCK #37
+			else
+			JUMP TO BLOCK #38
+			end
+
+
+			--- BLOCK #37 329-367, warpins: 1 ---
+			slot7.localPosition = Vector3.Lerp(slot0.var_.moveOldPos1148ui_story, slot11, slot10)
+			slot7.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot7.position.x, manager.ui.mainCamera.transform.position - slot7.position.y, manager.ui.mainCamera.transform.position - slot7.position.z)
+			slot7.localEulerAngles.z = 0
+			slot7.localEulerAngles.x = 0
+			slot7.localEulerAngles = slot7.localEulerAngles
+			--- END OF BLOCK #37 ---
+
+			FLOW; TARGET BLOCK #38
+
+
+			--- BLOCK #38 368-372, warpins: 3 ---
+			--- END OF BLOCK #38 ---
+
+			if slot8 + slot9 <= slot0.time_ then
+			JUMP TO BLOCK #39
+			else
+			JUMP TO BLOCK #41
+			end
+
+
+			--- BLOCK #39 373-378, warpins: 1 ---
+			--- END OF BLOCK #39 ---
+
+			if slot0.time_ < slot8 + slot9 + slot0 then
+			JUMP TO BLOCK #40
+			else
+			JUMP TO BLOCK #41
+			end
+
+
+			--- BLOCK #40 379-405, warpins: 1 ---
+			slot7.localPosition = Vector3.New(0, 100, 0)
+			slot7.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot7.position.x, manager.ui.mainCamera.transform.position - slot7.position.y, manager.ui.mainCamera.transform.position - slot7.position.z)
+			slot7.localEulerAngles.z = 0
+			slot7.localEulerAngles.x = 0
+			slot7.localEulerAngles = slot7.localEulerAngles
+			--- END OF BLOCK #40 ---
+
+			FLOW; TARGET BLOCK #41
+
+
+			--- BLOCK #41 406-414, warpins: 3 ---
+			slot10 = slot0.actors_.1096ui_story.transform
+			--- END OF BLOCK #41 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #42
+			else
+			JUMP TO BLOCK #44
+			end
+
+
+			--- BLOCK #42 415-419, warpins: 1 ---
+			--- END OF BLOCK #42 ---
+
+			if slot0.time_ <= slot11 + slot0 then
+			JUMP TO BLOCK #43
+			else
+			JUMP TO BLOCK #44
+			end
+
+
+			--- BLOCK #43 420-423, warpins: 1 ---
+			slot0.var_.moveOldPos1096ui_story = slot10.localPosition
+			--- END OF BLOCK #43 ---
+
+			FLOW; TARGET BLOCK #44
+
+
+			--- BLOCK #44 424-428, warpins: 3 ---
+			slot12 = 0.001
+			--- END OF BLOCK #44 ---
+
+			if slot11 <= slot0.time_ then
+			JUMP TO BLOCK #45
+			else
+			JUMP TO BLOCK #47
+			end
+
+
+			--- BLOCK #45 429-433, warpins: 1 ---
+			--- END OF BLOCK #45 ---
+
+			if slot0.time_ < slot11 + slot12 then
+			JUMP TO BLOCK #46
+			else
+			JUMP TO BLOCK #47
+			end
+
+
+			--- BLOCK #46 434-472, warpins: 1 ---
+			slot10.localPosition = Vector3.Lerp(slot0.var_.moveOldPos1096ui_story, slot14, slot13)
+			slot10.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot10.position.x, manager.ui.mainCamera.transform.position - slot10.position.y, manager.ui.mainCamera.transform.position - slot10.position.z)
+			slot10.localEulerAngles.z = 0
+			slot10.localEulerAngles.x = 0
+			slot10.localEulerAngles = slot10.localEulerAngles
+			--- END OF BLOCK #46 ---
+
+			FLOW; TARGET BLOCK #47
+
+
+			--- BLOCK #47 473-477, warpins: 3 ---
+			--- END OF BLOCK #47 ---
+
+			if slot11 + slot12 <= slot0.time_ then
+			JUMP TO BLOCK #48
+			else
+			JUMP TO BLOCK #50
+			end
+
+
+			--- BLOCK #48 478-483, warpins: 1 ---
+			--- END OF BLOCK #48 ---
+
+			if slot0.time_ < slot11 + slot12 + slot0 then
+			JUMP TO BLOCK #49
+			else
+			JUMP TO BLOCK #50
+			end
+
+
+			--- BLOCK #49 484-510, warpins: 1 ---
+			slot10.localPosition = Vector3.New(0, 100, 0)
+			slot10.forward = Vector3.New(manager.ui.mainCamera.transform.position - slot10.position.x, manager.ui.mainCamera.transform.position - slot10.position.y, manager.ui.mainCamera.transform.position - slot10.position.z)
+			slot10.localEulerAngles.z = 0
+			slot10.localEulerAngles.x = 0
+			slot10.localEulerAngles = slot10.localEulerAngles
+			--- END OF BLOCK #49 ---
+
+			FLOW; TARGET BLOCK #50
+
+
+			--- BLOCK #50 511-516, warpins: 3 ---
+			slot14 = 0.4
+			--- END OF BLOCK #50 ---
+
+			if 2 < slot0.time_ then
+			JUMP TO BLOCK #51
+			else
+			JUMP TO BLOCK #53
+			end
+
+
+			--- BLOCK #51 517-521, warpins: 1 ---
+			--- END OF BLOCK #51 ---
+
+			if slot0.time_ <= slot13 + slot0 then
+			JUMP TO BLOCK #52
+			else
+			JUMP TO BLOCK #53
+			end
+
+
+			--- BLOCK #52 522-592, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604082].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #52 ---
+
+			FLOW; TARGET BLOCK #53
+
+
+			--- BLOCK #53 593-614, warpins: 3 ---
+			slot18 = string.split(slot16, ".")
+
+			--- END OF BLOCK #53 ---
+
+			if 4 > #string.split(slot16, "\n")
+
+			 then
+			JUMP TO BLOCK #54
+			else
+			JUMP TO BLOCK #55
+			end
+
+
+			--- BLOCK #54 615-618, warpins: 1 ---
+			--- END OF BLOCK #54 ---
+
+			if 4 <= #slot18 then
+			JUMP TO BLOCK #55
+			else
+			JUMP TO BLOCK #56
+			end
+
+
+			--- BLOCK #55 619-619, warpins: 2 ---
+			slot14 = slot14*3
+			--- END OF BLOCK #55 ---
+
+			FLOW; TARGET BLOCK #56
+
+
+			--- BLOCK #56 620-623, warpins: 2 ---
+			--- END OF BLOCK #56 ---
+
+			if slot13 <= slot0.time_ then
+			JUMP TO BLOCK #57
+			else
+			JUMP TO BLOCK #59
+			end
+
+
+			--- BLOCK #57 624-628, warpins: 1 ---
+			--- END OF BLOCK #57 ---
+
+			if slot0.time_ < slot13 + slot14 then
+			JUMP TO BLOCK #58
+			else
+			JUMP TO BLOCK #59
+			end
+
+
+			--- BLOCK #58 629-640, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot13)/slot14
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #58 ---
+
+			FLOW; TARGET BLOCK #59
+
+
+			--- BLOCK #59 641-645, warpins: 3 ---
+			--- END OF BLOCK #59 ---
+
+			if slot13 + slot14 <= slot0.time_ then
+			JUMP TO BLOCK #60
+			else
+			JUMP TO BLOCK #62
+			end
+
+
+			--- BLOCK #60 646-651, warpins: 1 ---
+			--- END OF BLOCK #60 ---
+
+			if slot0.time_ < slot13 + slot14 + slot0 then
+			JUMP TO BLOCK #61
+			else
+			JUMP TO BLOCK #62
+			end
+
+
+			--- BLOCK #61 652-665, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #61 ---
+
+			FLOW; TARGET BLOCK #62
+
+
+			--- BLOCK #62 666-666, warpins: 3 ---
+			return 
+			--- END OF BLOCK #62 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604083 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604083
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-13, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+			slot0.auto_ = false
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-4, warpins: 1 ---
+			slot0.onStoryFinished_()
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.85
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-82, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604083].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 83-104, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 105-108, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 109-109, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 110-113, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 114-118, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 119-130, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 131-135, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 136-141, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 142-155, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 156-156, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	Play1109604031 = function (slot0, slot1)
+		--- BLOCK #0 1-18, warpins: 1 ---
+		slot1.time_ = 0
+		slot1.frameCnt_ = 0
+		slot1.state_ = "playing"
+		slot1.curTalkId_ = 1109604031
+		slot1.duration_ = 5
+		slot1.onSingleLineFinish_ = function ()
+			--- BLOCK #0 1-10, warpins: 1 ---
+			slot0.onSingleLineUpdate_ = nil
+			slot0.onSingleLineFinish_ = nil
+			slot0.state_ = "waiting"
+
+			return 
+			--- END OF BLOCK #0 ---
+
+
+
+		end
+		slot1.playNext_ = function (slot0)
+			--- BLOCK #0 1-2, warpins: 1 ---
+			--- END OF BLOCK #0 ---
+
+			if slot0 == 1 then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #2
+			end
+
+
+			--- BLOCK #1 3-7, warpins: 1 ---
+			slot0:Play1109604032(slot0.Play1109604032)
+
+			--- END OF BLOCK #1 ---
+
+			FLOW; TARGET BLOCK #2
+
+
+			--- BLOCK #2 8-8, warpins: 2 ---
+			return 
+			--- END OF BLOCK #2 ---
+
+
+
+		end
+		slot1.onSingleLineUpdate_ = function (slot0)
+			--- BLOCK #0 1-6, warpins: 1 ---
+			slot2 = 0.525
+			--- END OF BLOCK #0 ---
+
+			if 0 < slot0.time_ then
+			JUMP TO BLOCK #1
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #1 7-11, warpins: 1 ---
+			--- END OF BLOCK #1 ---
+
+			if slot0.time_ <= slot1 + slot0 then
+			JUMP TO BLOCK #2
+			else
+			JUMP TO BLOCK #3
+			end
+
+
+			--- BLOCK #2 12-82, warpins: 1 ---
+			slot0.dialogCg_.alpha = 1
+
+			SetActive(slot0.leftNameGo_, false)
+
+			slot0.contentImage_.sprite = getSpriteWithoutAtlas("Textures/Common/board_dialogue_narrator")
+			slot0.contentRectCom_.sizeDelta = Vector2(1644, 265)
+
+			slot0:RecordName(slot0:FormatText(GetTips("TIP_NARRATOR")))
+			SetActive(slot0.iconTrs_.gameObject, false)
+
+			slot0.text_.text = slot0:FormatText(StoryWordCfg[1109604031].content)
+			slot0.typewritter.percent = 0
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(false)
+			slot0:RecordContent(slot0.text_.text)
+
+			--- END OF BLOCK #2 ---
+
+			FLOW; TARGET BLOCK #3
+
+
+			--- BLOCK #3 83-104, warpins: 3 ---
+			slot6 = string.split(slot4, ".")
+
+			--- END OF BLOCK #3 ---
+
+			if 4 > #string.split(slot4, "\n")
+
+			 then
+			JUMP TO BLOCK #4
+			else
+			JUMP TO BLOCK #5
+			end
+
+
+			--- BLOCK #4 105-108, warpins: 1 ---
+			--- END OF BLOCK #4 ---
+
+			if 4 <= #slot6 then
+			JUMP TO BLOCK #5
+			else
+			JUMP TO BLOCK #6
+			end
+
+
+			--- BLOCK #5 109-109, warpins: 2 ---
+			slot2 = slot2*3
+			--- END OF BLOCK #5 ---
+
+			FLOW; TARGET BLOCK #6
+
+
+			--- BLOCK #6 110-113, warpins: 2 ---
+			--- END OF BLOCK #6 ---
+
+			if slot1 <= slot0.time_ then
+			JUMP TO BLOCK #7
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #7 114-118, warpins: 1 ---
+			--- END OF BLOCK #7 ---
+
+			if slot0.time_ < slot1 + slot2 then
+			JUMP TO BLOCK #8
+			else
+			JUMP TO BLOCK #9
+			end
+
+
+			--- BLOCK #8 119-130, warpins: 1 ---
+			slot0.typewritter.percent = (slot0.time_ - slot1)/slot2
+
+			slot0.typewritter:SetDirty()
+
+			--- END OF BLOCK #8 ---
+
+			FLOW; TARGET BLOCK #9
+
+
+			--- BLOCK #9 131-135, warpins: 3 ---
+			--- END OF BLOCK #9 ---
+
+			if slot1 + slot2 <= slot0.time_ then
+			JUMP TO BLOCK #10
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #10 136-141, warpins: 1 ---
+			--- END OF BLOCK #10 ---
+
+			if slot0.time_ < slot1 + slot2 + slot0 then
+			JUMP TO BLOCK #11
+			else
+			JUMP TO BLOCK #12
+			end
+
+
+			--- BLOCK #11 142-155, warpins: 1 ---
+			slot0.typewritter.percent = 1
+
+			slot0.typewritter:SetDirty()
+			slot0:ShowNextGo(true)
+
+			--- END OF BLOCK #11 ---
+
+			FLOW; TARGET BLOCK #12
+
+
+			--- BLOCK #12 156-156, warpins: 3 ---
+			return 
+			--- END OF BLOCK #12 ---
+
+
+
+		end
+
+		return 
+		--- END OF BLOCK #0 ---
+
+
+
+	end,
+	assets = {
+		"Textures/Story/Background/ST12",
+		"Textures/Story/Background/ST02",
+		"Textures/Story/Background/ST01",
+		"Textures/Story/Background/B13a"
+	},
+	voices = {}
+}
+--- END OF BLOCK #0 ---
+
+
+
